@@ -74,6 +74,7 @@
   .nav-data button{padding:6px 10px;border-radius:6px;border:1px solid var(--borda);color:var(--txt)}
   .nav-data button:hover{background:var(--bg)}
   .data-titulo{font-weight:600;font-size:15px;margin:0 8px;text-transform:capitalize}
+  .contador{font-size:11px;color:var(--txt2);background:var(--bg);border:1px solid var(--borda);border-radius:12px;padding:3px 9px}
   .seg{display:flex;border:1px solid var(--borda);border-radius:6px;overflow:hidden}
   .seg button{padding:6px 14px;color:var(--txt2)}
   .seg button.ativo{background:var(--laranja);color:#fff;font-weight:600}
@@ -108,7 +109,8 @@
   .evento .btn-check{position:absolute;bottom:2px;right:2px;background:rgba(255,255,255,.3);color:#fff;border-radius:4px;padding:0 4px;font-size:10px;font-weight:700;line-height:1.4}
   .evento .btn-check:hover{background:rgba(255,255,255,.55)}
   .evento.realizado .btn-check{background:rgba(255,255,255,.6);color:#374151}
-  .vazio-msg{padding:40px;text-align:center;color:var(--txt2)}
+  .vazio-msg{padding:40px;text-align:center;color:var(--txt2);line-height:1.7}
+  .vazio-msg b{color:var(--txt)}
   .painel-proj{width:270px;background:#fff;border-left:1px solid var(--borda);padding:14px;overflow-y:auto;flex-shrink:0;transition:width .2s,padding .2s}
   .painel-proj.recolhido{width:44px;padding:14px 6px;overflow:hidden}
   .painel-proj.recolhido .sec-tit span,
@@ -220,7 +222,7 @@
     <div class="erro" id="erroLogin"></div>
   </form>
 </div>
-
+ 
 <div id="app" style="display:none">
   <header>
     <div class="busca"><span>🔍</span><input id="busca" placeholder="Encontre compromissos ou profissionais"></div>
@@ -259,8 +261,9 @@
           <button data-view="dia" class="ativo">Dia</button>
           <button data-view="semana">Semana</button>
         </div>
+        <span class="contador" id="contadorComp"></span>
         <div class="spacer"></div>
-        <a class="btn-metas" href="metas.html" target="_blank" rel="noopener">🎯 Metas e Resultados</a>
+        <a class="btn-metas" href="metas.html">🎯 Metas e Resultados</a>
         <button class="btn-cinza" id="btnAtualizar">↻ Atualizar</button>
         <button class="btn-cinza" id="btnImprimir">🖨 Imprimir</button>
       </div>
@@ -282,9 +285,9 @@
     </div>
   </div>
 </div>
-
+ 
 <div id="areaImpressao"></div>
-
+ 
 <div class="overlay" id="modalComp">
   <div class="modal">
     <div class="modal-topo"><h2 id="tituloModalComp">Novo compromisso</h2><button class="fechar" data-fechar>×</button></div>
@@ -342,7 +345,7 @@
     </div>
   </div>
 </div>
-
+ 
 <div class="overlay" id="modalProf">
   <div class="modal" style="max-width:440px">
     <div class="modal-topo"><h2>Cadastrar profissional</h2><button class="fechar" data-fechar>×</button></div>
@@ -359,7 +362,7 @@
     </div>
   </div>
 </div>
-
+ 
 <div class="overlay" id="modalProj">
   <div class="modal" style="max-width:440px">
     <div class="modal-topo"><h2 id="tituloModalProj">Cadastrar projeto</h2><button class="fechar" data-fechar>×</button></div>
@@ -393,11 +396,14 @@
     </div>
   </div>
 </div>
-
+ 
 <script>
 const CFG = window.AGENDA_CONFIG || {};
 const db = supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_ANON_KEY);
-
+ 
+const TAM_PAGINA = 1000;
+const LIMITE_SEGURANCA = 60000;
+ 
 const HORAS = [];
 for (let h = 8; h <= 18; h++) {
   for (let m = 0; m < 60; m += 15) {
@@ -408,7 +414,7 @@ for (let h = 8; h <= 18; h++) {
 const ALTURA_CEL = 44;
 const CORES = ['#3b82f6','#6b7280','#15803d','#8b5cf6','#ec4899','#22c55e','#eab308','#a78bfa','#f97316','#0ea5e9','#ef4444','#14b8a6'];
 const CORES_PROJ = ['#8b5cf6','#6366f1','#0ea5e9','#14b8a6','#22c55e','#eab308','#f97316','#ef4444','#ec4899','#64748b'];
-
+ 
 let estado = {
   usuario: null, ehAdmin: false,
   profissionais: [], compromissos: [], projetos: [],
@@ -418,17 +424,63 @@ let estado = {
   editando: null, editandoProj: null,
   painelRecolhido: false,
   vendoConcluidos: false,
-  profsMarcados: []
+  profsMarcados: [],
+  janela: null
 };
 let ultimoClique = null;
-
+ 
 const $ = s => document.querySelector(s);
 const pad = n => String(n).padStart(2,'0');
 const iso = d => d.getFullYear() + '-' + pad(d.getMonth()+1) + '-' + pad(d.getDate());
 const parseISO = s => { const [a,m,d] = s.split('-').map(Number); return new Date(a, m-1, d); };
 const DIAS = ['Domingo','Segunda-feira','Terça-feira','Quarta-feira','Quinta-feira','Sexta-feira','Sábado'];
 const MESES = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
-
+ 
+function esc(s){
+  return String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+ 
+/* ================= SESSÃO ================= */
+function salvarSessao(u){
+  const txt = JSON.stringify(u);
+  try { sessionStorage.setItem('agenda_user', txt); } catch(e){}
+  try { localStorage.setItem('agenda_user', txt); } catch(e){}
+}
+function lerSessao(){
+  let txt = null;
+  try { txt = sessionStorage.getItem('agenda_user'); } catch(e){}
+  if (!txt){ try { txt = localStorage.getItem('agenda_user'); } catch(e){} }
+  if (!txt) return null;
+  try { return JSON.parse(txt); } catch(e){ return null; }
+}
+function limparSessao(){
+  try { sessionStorage.removeItem('agenda_user'); } catch(e){}
+  try { localStorage.removeItem('agenda_user'); } catch(e){}
+}
+ 
+/* ================= CONSULTA PAGINADA ================= */
+async function buscarPaginado(montarQuery){
+  const acumulado = [];
+  let inicio = 0;
+  while (true){
+    const { data, error } = await montarQuery().range(inicio, inicio + TAM_PAGINA - 1);
+    if (error) throw error;
+    const lote = data || [];
+    for (let i = 0; i < lote.length; i++) acumulado.push(lote[i]);
+    if (lote.length < TAM_PAGINA) break;
+    inicio += TAM_PAGINA;
+    if (inicio >= LIMITE_SEGURANCA) break;
+  }
+  return acumulado;
+}
+ 
+function calcularJanela(d){
+  const ini = new Date(d.getFullYear(), d.getMonth() - 1, 1);
+  const fim = new Date(d.getFullYear(), d.getMonth() + 2, 0);
+  return { ini: iso(ini), fim: iso(fim) };
+}
+ 
+/* ================= APOIO ================= */
 function ehDomingoStr(dataStr){
   if (!dataStr) return false;
   return parseISO(dataStr).getDay() === 0;
@@ -477,10 +529,7 @@ function htmlAuditoria(reg){
   }
   return html;
 }
-function esc(s){
-  return String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
-}
-
+ 
 /* ================= LOGIN ================= */
 $('#formLogin').addEventListener('submit', async e => {
   e.preventDefault();
@@ -498,23 +547,25 @@ $('#formLogin').addEventListener('submit', async e => {
     if (perfilData && perfilData.perfil) estado.usuario.perfil = perfilData.perfil;
   } catch(e) {}
   estado.ehAdmin = (estado.usuario.perfil === 'admin');
-  sessionStorage.setItem('agenda_user', JSON.stringify(estado.usuario));
+  salvarSessao(estado.usuario);
   entrarNoApp();
 });
-
+ 
 $('#btnSair').addEventListener('click', () => {
-  sessionStorage.removeItem('agenda_user');
+  limparSessao();
   estado.usuario = null;
   estado.ehAdmin = false;
+  estado.compromissos = [];
+  estado.profissionais = [];
   $('#app').style.display = 'none';
   $('#telaLogin').style.display = 'flex';
   $('#inSenha').value = '';
 });
-
+ 
 function entrarNoApp(){
   $('#telaLogin').style.display = 'none';
   $('#app').style.display = 'flex';
-  const nome = estado.usuario.nome || estado.usuario.usuario;
+  const nome = estado.usuario.nome || estado.usuario.usuario || '—';
   $('#nomeUser').textContent = nome;
   $('#avatarUser').textContent = nome.charAt(0).toUpperCase();
   if (!estado.ehAdmin){
@@ -526,7 +577,7 @@ function entrarNoApp(){
   $('#grade').style.visibility = 'hidden';
   carregarTudo().finally(() => { $('#grade').style.visibility = 'visible'; });
 }
-
+ 
 /* ================= CARREGAMENTO ================= */
 async function carregarTudo(){
   try { await carregarProfissionais(); } catch(e){ console.error('profissionais', e); }
@@ -534,39 +585,73 @@ async function carregarTudo(){
   try { await carregarCompromissos(); } catch(e){ console.error('compromissos', e); }
   try { renderTudo(); } catch(e){ console.error('render', e); }
 }
-
+ 
 async function carregarProfissionais(){
-  const { data, error } = await db.from('profissionais').select('*').eq('ativo', true).order('nome');
-  if (error) { console.error(error); return; }
-  const todos = data || [];
+  const todos = await buscarPaginado(() =>
+    db.from('profissionais').select('*').eq('ativo', true).order('nome')
+  );
   if (estado.ehAdmin){
     estado.profissionais = todos;
   } else {
-    const meuNome = (estado.usuario.nome || '').trim().toLowerCase();
-    estado.profissionais = todos.filter(p => (p.nome || '').trim().toLowerCase() === meuNome);
+    const meu = (estado.usuario.nome || '').trim().toLowerCase();
+    let meus = todos.filter(p => (p.nome || '').trim().toLowerCase() === meu);
+    if (meus.length === 0){
+      const login = (estado.usuario.usuario || '').trim().toLowerCase();
+      meus = todos.filter(p => (p.nome || '').trim().toLowerCase() === login);
+    }
+    estado.profissionais = meus;
   }
   estado.profsMarcados = estado.profissionais.map(p => p.id);
 }
-
+ 
 async function carregarProjetos(){
-  const { data, error } = await db.from('projetos').select('*').eq('ativo', true);
-  if (error) { console.error(error); return; }
-  estado.projetos = data || [];
+  const dados = await buscarPaginado(() =>
+    db.from('projetos').select('*').eq('ativo', true).order('id')
+  );
+  estado.projetos = dados;
 }
-
+ 
 async function carregarCompromissos(){
-  const { data, error } = await db.from('compromissos').select('*');
-  if (error) { console.error(error); return; }
-  estado.compromissos = data || [];
+  const ids = estado.profissionais.map(p => p.id);
+  if (!estado.ehAdmin && ids.length === 0){
+    estado.compromissos = [];
+    return;
+  }
+  const janela = calcularJanela(estado.dataSel);
+  estado.janela = janela;
+  const dados = await buscarPaginado(() => {
+    let q = db.from('compromissos')
+      .select('*')
+      .gte('data', janela.ini)
+      .lte('data', janela.fim)
+      .order('id');
+    if (!estado.ehAdmin) q = q.in('profissional_id', ids);
+    return q;
+  });
+  estado.compromissos = dados;
 }
-
+ 
+async function garantirJanela(){
+  const j = calcularJanela(estado.dataSel);
+  if (estado.janela && j.ini === estado.janela.ini && j.fim === estado.janela.fim) return;
+  try { await carregarCompromissos(); } catch(e){ console.error(e); }
+}
+ 
+function mudarData(novaData){
+  estado.dataSel = novaData;
+  garantirJanela().finally(() => renderTudo());
+}
+ 
 /* ================= RENDER ================= */
 function renderTudo(){
+  const total = estado.compromissos.length;
+  const cont = $('#contadorComp');
+  if (cont) cont.textContent = total + (total === 1 ? ' compromisso' : ' compromissos');
   renderMiniCal(); renderListaProf(); renderListaProj(); renderToolbar(); renderGrade();
   renderSelectProf(); renderCores(); renderCoresProj();
   renderProjetosChecklist(); renderResponsaveisChecklist(); renderHorarios();
 }
-
+ 
 function renderToolbar(){
   const d = estado.dataSel;
   if (estado.visao === 'dia'){
@@ -577,7 +662,7 @@ function renderToolbar(){
   }
 }
 function inicioSemana(d){ const x = new Date(d); x.setDate(x.getDate() - x.getDay()); return x; }
-
+ 
 function renderMiniCal(){
   const m = estado.mesMini;
   $('#mesTitulo').textContent = MESES[m.getMonth()] + ' ' + m.getFullYear();
@@ -596,14 +681,14 @@ function renderMiniCal(){
   }
   $('#diasMini').innerHTML = html;
   $('#diasMini').querySelectorAll('[data-dia]').forEach(b => {
-    b.onclick = () => { estado.dataSel = parseISO(b.dataset.dia); renderTudo(); };
+    b.onclick = () => { mudarData(parseISO(b.dataset.dia)); };
   });
 }
-
+ 
 function renderListaProf(){
   const box = $('#listaProf');
   if (estado.profissionais.length === 0){
-    box.innerHTML = '<div style="font-size:12px;color:#9ca3af;padding:8px 6px">Nenhum profissional cadastrado.</div>';
+    box.innerHTML = '<div style="font-size:12px;color:#b91c1c;padding:8px 6px">Nenhum profissional vinculado a este usuário.</div>';
     atualizarBotaoTodos();
     return;
   }
@@ -636,21 +721,21 @@ function renderListaProf(){
   });
   atualizarBotaoTodos();
 }
-
+ 
 function atualizarBotaoTodos(){
   const btn = $('#btnTodosProf');
   if (!btn) return;
   const todos = estado.profissionais.length > 0 && estado.profsMarcados.length === estado.profissionais.length;
   btn.classList.toggle('ativo', todos);
 }
-
+ 
 $('#btnTodosProf').onclick = () => {
   estado.profsMarcados = estado.profissionais.map(p => p.id);
   renderListaProf(); renderGrade(); renderListaProj();
 };
-
+ 
 function profissionaisMarcados(){ return estado.profsMarcados; }
-
+ 
 function projetosOrdenados(lista){
   return [...lista].sort((a, b) => {
     const da = a.entrega ? new Date(a.entrega + 'T00:00:00').getTime() : null;
@@ -662,7 +747,7 @@ function projetosOrdenados(lista){
     return (a.nome || '').localeCompare(b.nome || '');
   });
 }
-
+ 
 function projetosVisiveis(){
   const marcados = profissionaisMarcados();
   const querStatus = estado.vendoConcluidos ? 'concluido' : 'ativo';
@@ -676,7 +761,7 @@ function projetosVisiveis(){
   }
   return projetosOrdenados(base);
 }
-
+ 
 function renderListaProj(){
   const box = $('#listaProj');
   const aviso = $('#filtroProjAviso');
@@ -758,16 +843,25 @@ function renderListaProj(){
     };
   });
 }
-
+ 
 function profissionaisVisiveis(){
   const marcados = profissionaisMarcados();
   if (marcados.length === 0) return estado.profissionais;
   return estado.profissionais.filter(p => marcados.includes(p.id));
 }
-
+ 
 function renderGrade(){
   const grade = $('#grade');
   const profs = profissionaisVisiveis();
+  if (estado.profissionais.length === 0){
+    grade.style.gridTemplateColumns = '1fr';
+    grade.innerHTML = '<div class="vazio-msg">' +
+      (estado.ehAdmin
+        ? 'Nenhum profissional ativo cadastrado.<br>Cadastre um profissional para começar.'
+        : 'Seu usuário não está vinculado a nenhum profissional ativo.<br><b>Peça ao administrador para conferir se o seu nome em Usuários é igual ao nome em Profissionais.</b>') +
+      '</div>';
+    return;
+  }
   if (profs.length === 0){
     grade.style.gridTemplateColumns = '1fr';
     grade.innerHTML = '<div class="vazio-msg">Selecione um profissional para ver a agenda.</div>';
@@ -776,7 +870,7 @@ function renderGrade(){
   if (estado.visao === 'dia') renderGradeDia(grade, profs);
   else renderGradeSemana(grade, profs);
 }
-
+ 
 function calcularColunas(comps){
   if (comps.length === 0) return [];
   const itens = comps.map(c => {
@@ -809,7 +903,7 @@ function calcularColunas(comps){
   fecharGrupo();
   return itens;
 }
-
+ 
 function posicionarEvento(el, it){
   const total = it.totalColunas;
   const col = it.coluna;
@@ -819,7 +913,7 @@ function posicionarEvento(el, it){
   el.style.width = `calc(${larguraPct}% - ${gap * 2}px)`;
   el.style.right = 'auto';
 }
-
+ 
 function renderGradeDia(grade, profs){
   grade.style.gridTemplateColumns = '64px repeat(' + profs.length + ', minmax(150px, 1fr))';
   let html = '<div class="cab col-hora-vazia"></div>';
@@ -854,7 +948,7 @@ function renderGradeDia(grade, profs){
     };
   });
 }
-
+ 
 function renderGradeSemana(grade, profs){
   const ini = inicioSemana(estado.dataSel);
   const dias = [];
@@ -895,11 +989,11 @@ function renderGradeSemana(grade, profs){
     cel.onclick = e => {
       if (e.target.closest('.evento')) return;
       if (cel.classList.contains('fechado')) return;
-      abrirModalComp(null, profs[0]?.id, cel.dataset.hora, cel.dataset.data);
+      abrirModalComp(null, profs[0] ? profs[0].id : null, cel.dataset.hora, cel.dataset.data);
     };
   });
 }
-
+ 
 function criarEvento(c, p, altura, hs){
   const el = document.createElement('div');
   el.className = 'evento' + (c.realizado ? ' realizado' : '');
@@ -946,12 +1040,12 @@ function criarEvento(c, p, altura, hs){
   };
   return el;
 }
-
+ 
 function renderSelectProf(){
   $('#cProf').innerHTML = estado.profissionais.map(p => `<option value="${p.id}">${esc(p.nome)}</option>`).join('');
   $('#cProf').disabled = !estado.ehAdmin;
 }
-
+ 
 function renderProjetosChecklist(){
   const box = $('#cProjetos');
   const ativos = estado.projetos.filter(p => (p.status || 'ativo') === 'ativo');
@@ -978,7 +1072,7 @@ function renderProjetosChecklist(){
     };
   });
 }
-
+ 
 function renderResponsaveisChecklist(){
   const box = $('#jResponsaveis');
   if (estado.profissionais.length === 0){
@@ -1003,7 +1097,7 @@ function renderResponsaveisChecklist(){
     };
   });
 }
-
+ 
 function horariosOcupados(profId, dataStr, ignorarId){
   const set = new Set();
   estado.compromissos.forEach(c => {
@@ -1013,12 +1107,12 @@ function horariosOcupados(profId, dataStr, ignorarId){
   });
   return set;
 }
-
+ 
 function renderHorarios(){
   const box = $('#cHorarios');
   const profId = $('#cProf').value;
   const dataStr = $('#cData').value;
-  const ocupados = horariosOcupados(profId, dataStr, estado.editando?.id);
+  const ocupados = horariosOcupados(profId, dataStr, estado.editando ? estado.editando.id : null);
   box.innerHTML = HORAS.map(h => {
     const sel = estado.horasSel.includes(h);
     const ocup = ocupados.has(h) && !sel;
@@ -1062,7 +1156,7 @@ function renderHorarios(){
   else if (n === 1) cont.textContent = '1 horário selecionado: ' + estado.horasSel[0];
   else cont.textContent = n + ' horários selecionados: ' + estado.horasSel[0] + ' – ' + estado.horasSel[n-1];
 }
-
+ 
 function gerarDatasRecorrencia(dataInicial, tipo, dataFim){
   const datas = [];
   const d = parseISO(dataInicial);
@@ -1096,7 +1190,7 @@ function gerarDatasRecorrencia(dataInicial, tipo, dataFim){
   }
   return datas;
 }
-
+ 
 function atualizarAvisoRecorrencia(){
   const v = $('#cRecorrencia').value;
   const aviso = $('#avisoRecorrencia');
@@ -1108,7 +1202,7 @@ function atualizarAvisoRecorrencia(){
   aviso.textContent = qtd + ' ocorrências serão criadas até 31/12/' + dt.getFullYear() + ' (domingos não incluídos).';
 }
 $('#cRecorrencia').onchange = atualizarAvisoRecorrencia;
-
+ 
 function abrirModalComp(comp, profId, hora, dataStr){
   estado.editando = comp || null;
   estado.horasSel = comp ? horasDoCompromisso(comp) : (hora ? [hora] : []);
@@ -1137,13 +1231,13 @@ function abrirModalComp(comp, profId, hora, dataStr){
   renderHorarios();
   $('#modalComp').classList.add('aberto');
 }
-
+ 
 $('#cDiaInteiro').onchange = e => {
   $('#blocoHorario').style.display = e.target.checked ? 'none' : 'block';
 };
 $('#cProf').onchange = () => { ultimoClique = null; renderHorarios(); };
 $('#cData').onchange = () => { ultimoClique = null; renderHorarios(); atualizarAvisoRecorrencia(); };
-
+ 
 $('#btnSalvarComp').onclick = async () => {
   const titulo = $('#cTitulo').value.trim();
   if (!titulo){ alert('Informe o nome do compromisso.'); return; }
@@ -1169,7 +1263,7 @@ $('#btnSalvarComp').onclick = async () => {
     observacoes: $('#cObs').value.trim() || null
   };
   if (estado.editando){
-    const payload = { ...base, data: dataBase, alterado_por: quem, alterado_em: agora };
+    const payload = Object.assign({}, base, { data: dataBase, alterado_por: quem, alterado_em: agora });
     const { error } = await db.from('compromissos').update(payload).eq('id', estado.editando.id);
     if (error){ alert('Erro ao salvar: ' + error.message); return; }
     fecharModais();
@@ -1178,7 +1272,7 @@ $('#btnSalvarComp').onclick = async () => {
     return;
   }
   if (!recorrencia){
-    const payload = { ...base, data: dataBase, criado_por: quem, criado_em_por: agora };
+    const payload = Object.assign({}, base, { data: dataBase, criado_por: quem, criado_em_por: agora });
     const { error } = await db.from('compromissos').insert(payload);
     if (error){ alert('Erro ao salvar: ' + error.message); return; }
     fecharModais();
@@ -1191,8 +1285,7 @@ $('#btnSalvarComp').onclick = async () => {
   const datas = gerarDatasRecorrencia(dataBase, recorrencia, fimAno);
   if (datas.length === 0){ alert('Nenhuma data gerada.'); return; }
   const recId = (crypto.randomUUID ? crypto.randomUUID() : 'rec-' + Date.now() + '-' + Math.random().toString(16).slice(2));
-  const linhas = datas.map(d => ({
-    ...base,
+  const linhas = datas.map(d => Object.assign({}, base, {
     data: d,
     recorrencia,
     recorrencia_id: recId,
@@ -1207,7 +1300,7 @@ $('#btnSalvarComp').onclick = async () => {
   renderTudo();
   alert(datas.length + ' compromissos criados até 31/12/' + dtBase.getFullYear() + '.');
 };
-
+ 
 $('#btnExcluirComp').onclick = async () => {
   if (!estado.editando) return;
   const c = estado.editando;
@@ -1230,7 +1323,7 @@ $('#btnExcluirComp').onclick = async () => {
   await carregarCompromissos();
   renderTudo();
 };
-
+ 
 function renderCores(){
   const box = $('#pCores');
   box.innerHTML = CORES.map(c => `<button type="button" data-cor="${c}" class="${estado.corSel===c?'sel':''}" style="background:${c}"></button>`).join('');
@@ -1241,7 +1334,7 @@ function renderCoresProj(){
   box.innerHTML = CORES_PROJ.map(c => `<button type="button" data-corproj="${c}" class="${estado.corProjSel===c?'sel':''}" style="background:${c}"></button>`).join('');
   box.querySelectorAll('[data-corproj]').forEach(b => b.onclick = () => { estado.corProjSel = b.dataset.corproj; renderCoresProj(); });
 }
-
+ 
 $('#btnAddProf').onclick = () => {
   $('#pNome').value = '';
   $('#pSetor').value = '';
@@ -1259,7 +1352,7 @@ $('#btnSalvarProf').onclick = async () => {
   fecharModais();
   await carregarTudo();
 };
-
+ 
 function abrirModalProj(proj){
   estado.editandoProj = proj || null;
   $('#tituloModalProj').textContent = proj ? 'Editar projeto' : 'Cadastrar projeto';
@@ -1283,13 +1376,13 @@ function abrirModalProj(proj){
   renderResponsaveisChecklist();
   $('#modalProj').classList.add('aberto');
 }
-
+ 
 $('#btnVerConcluidos').onclick = () => {
   estado.vendoConcluidos = !estado.vendoConcluidos;
   renderListaProj();
 };
 $('#btnAddProj').onclick = () => abrirModalProj(null);
-
+ 
 $('#btnSalvarProj').onclick = async () => {
   const nome = $('#jNome').value.trim();
   if (!nome){ alert('Informe o nome do projeto.'); return; }
@@ -1320,17 +1413,19 @@ $('#btnSalvarProj').onclick = async () => {
   if (estado.editandoProj){
     payload.alterado_por = quem;
     payload.alterado_em = agora;
-    ({ error } = await db.from('projetos').update(payload).eq('id', estado.editandoProj.id));
+    const r = await db.from('projetos').update(payload).eq('id', estado.editandoProj.id);
+    error = r.error;
   } else {
     payload.criado_por = quem;
     payload.criado_em_por = agora;
-    ({ error } = await db.from('projetos').insert(payload));
+    const r = await db.from('projetos').insert(payload);
+    error = r.error;
   }
   if (error){ alert('Erro ao salvar: ' + error.message); return; }
   fecharModais();
   await carregarTudo();
 };
-
+ 
 $('#btnExcluirProj').onclick = async () => {
   if (!estado.editandoProj) return;
   if (!confirm('Remover o projeto "' + estado.editandoProj.nome + '"? Os compromissos ficarão sem projeto.')) return;
@@ -1339,15 +1434,15 @@ $('#btnExcluirProj').onclick = async () => {
   fecharModais();
   await carregarTudo();
 };
-
+ 
 $('#btnToggleProj').onclick = () => {
   estado.painelRecolhido = !estado.painelRecolhido;
   const painel = $('#painelProj');
   painel.classList.toggle('recolhido', estado.painelRecolhido);
   $('#btnToggleProj').title = estado.painelRecolhido ? 'Mostrar projetos' : 'Esconder projetos';
-  localStorage.setItem('agenda_painel_proj', estado.painelRecolhido ? '1' : '0');
+  try { localStorage.setItem('agenda_painel_proj', estado.painelRecolhido ? '1' : '0'); } catch(e){}
 };
-
+ 
 function montarImpressao(){
   const profs = profissionaisVisiveis();
   const ini = inicioSemana(estado.dataSel);
@@ -1419,23 +1514,23 @@ function montarImpressao(){
       <span>${esc(nomeUsuarioLogado())}</span>
     </div>`;
 }
-
+ 
 $('#btnImprimir').onclick = () => {
   montarImpressao();
   window.print();
 };
-
+ 
 function fecharModais(){ document.querySelectorAll('.overlay').forEach(o => o.classList.remove('aberto')); }
 document.querySelectorAll('[data-fechar]').forEach(b => b.onclick = fecharModais);
 document.querySelectorAll('.overlay').forEach(o => o.addEventListener('click', e => { if (e.target === o) fecharModais(); }));
-
-$('#btnNovo').onclick = () => abrirModalComp(null, estado.profissionais[0]?.id, null);
-$('#diaAnt').onclick = () => { const d = new Date(estado.dataSel); d.setDate(d.getDate() - (estado.visao === 'dia' ? 1 : 7)); estado.dataSel = d; renderTudo(); };
-$('#diaProx').onclick = () => { const d = new Date(estado.dataSel); d.setDate(d.getDate() + (estado.visao === 'dia' ? 1 : 7)); estado.dataSel = d; renderTudo(); };
-$('#btnHoje').onclick = () => { estado.dataSel = new Date(); renderTudo(); };
+ 
+$('#btnNovo').onclick = () => abrirModalComp(null, estado.profissionais[0] ? estado.profissionais[0].id : null, null);
+$('#diaAnt').onclick = () => { const d = new Date(estado.dataSel); d.setDate(d.getDate() - (estado.visao === 'dia' ? 1 : 7)); mudarData(d); };
+$('#diaProx').onclick = () => { const d = new Date(estado.dataSel); d.setDate(d.getDate() + (estado.visao === 'dia' ? 1 : 7)); mudarData(d); };
+$('#btnHoje').onclick = () => { mudarData(new Date()); };
 $('#mesAnt').onclick = () => { estado.mesMini = new Date(estado.mesMini.getFullYear(), estado.mesMini.getMonth()-1, 1); renderMiniCal(); };
 $('#mesProx').onclick = () => { estado.mesMini = new Date(estado.mesMini.getFullYear(), estado.mesMini.getMonth()+1, 1); renderMiniCal(); };
-
+ 
 document.querySelectorAll('.seg button').forEach(b => {
   b.onclick = () => {
     document.querySelectorAll('.seg button').forEach(x => x.classList.remove('ativo'));
@@ -1444,29 +1539,29 @@ document.querySelectorAll('.seg button').forEach(b => {
     renderTudo();
   };
 });
-
+ 
 $('#btnAtualizar').onclick = () => carregarTudo();
-
+ 
 $('#busca').oninput = e => {
   const q = e.target.value.toLowerCase().trim();
   if (!q){ renderGrade(); return; }
   const achados = estado.compromissos.filter(c => (c.titulo || '').toLowerCase().includes(q));
-  if (achados.length === 1){ estado.dataSel = parseISO(achados[0].data); renderTudo(); }
+  if (achados.length === 1){ mudarData(parseISO(achados[0].data)); }
 };
-
+ 
 (function init(){
-  if (localStorage.getItem('agenda_painel_proj') === '1'){
-    estado.painelRecolhido = true;
-    $('#painelProj').classList.add('recolhido');
-    $('#btnToggleProj').title = 'Mostrar projetos';
-  }
-  const salvo = sessionStorage.getItem('agenda_user');
+  try {
+    if (localStorage.getItem('agenda_painel_proj') === '1'){
+      estado.painelRecolhido = true;
+      $('#painelProj').classList.add('recolhido');
+      $('#btnToggleProj').title = 'Mostrar projetos';
+    }
+  } catch(e){}
+  const salvo = lerSessao();
   if (salvo){
-    try {
-      estado.usuario = JSON.parse(salvo);
-      estado.ehAdmin = (estado.usuario.perfil === 'admin');
-      entrarNoApp();
-    } catch(e){}
+    estado.usuario = salvo;
+    estado.ehAdmin = (salvo.perfil === 'admin');
+    entrarNoApp();
   } else {
     $('#telaLogin').style.display = 'flex';
   }
