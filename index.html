@@ -491,7 +491,6 @@ function horasDoCompromisso(c){
   if (c.hora) return [c.hora];
   return [];
 }
- 
 function minutosDeHora(h){
   const p = String(h || '').split(':');
   return (Number(p[0]) || 0) * 60 + (Number(p[1]) || 0);
@@ -499,7 +498,6 @@ function minutosDeHora(h){
 function horaDeMinutos(min){
   return pad(Math.floor(min / 60)) + ':' + pad(min % 60);
 }
- 
 function faixaHorarioCompromisso(c){
   if (c.dia_inteiro) return 'Dia inteiro';
   const hs = horasDoCompromisso(c);
@@ -989,7 +987,6 @@ function renderGradeSemana(grade, profs){
   });
   grade.innerHTML = html;
   dias.forEach(d => {
-    if (ehDiaFechado(d)) return;
     const doDia = estado.compromissos.filter(c => c.data === iso(d) && profs.some(p => p.id === c.profissional_id));
     const itens = calcularColunas(doDia);
     itens.forEach(it => {
@@ -1168,11 +1165,12 @@ function renderHorarios(){
       renderHorarios();
     };
   });
-  const ordem = [...estado.horasSel].sort();
-  const n = ordem.length;
+  const n = estado.horasSel.length;
   const cont = $('#contadorHorarios');
   if (n === 0) cont.textContent = '';
-  else cont.textContent = (n === 1 ? '1 horário selecionado: ' : n + ' horários selecionados: ') + ordem[0] + ' – ' + horaDeMinutos(minutosDeHora(ordem[n-1]) + 15);
+  else if (n === 1) cont.textContent = '1 horário selecionado: ' + estado.horasSel[0];
+  else cont.textContent = n + ' horários selecionados: ' + estado.horasSel[0] + ' – ' + estado.horasSel[n-1];
+}
  
 function gerarDatasRecorrencia(dataInicial, tipo, dataFim){
   const datas = [];
