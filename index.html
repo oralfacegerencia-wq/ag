@@ -1216,9 +1216,7 @@ function atualizarAvisoRecorrencia(){
   const dt = parseISO(dataBase);
   const fim = new Date(dt.getFullYear(), 11, 31);
   const qtd = gerarDatasRecorrencia(dataBase, v, fim).length;
-  aviso.textContent = estado.editando
-    ? qtd + ' datas na série até 31/12/' + dt.getFullYear() + ' (sábados e domingos não incluídos).'
-    : qtd + ' ocorrências serão criadas até 31/12/' + dt.getFullYear() + ' (sábados e domingos não incluídos).';
+  aviso.textContent = qtd + ' ocorrências serão criadas até 31/12/' + dt.getFullYear() + ' (sábados e domingos não incluídos).';
 }
 $('#cRecorrencia').onchange = atualizarAvisoRecorrencia;
  
@@ -1257,18 +1255,6 @@ $('#cDiaInteiro').onchange = e => {
 $('#cProf').onchange = () => { ultimoClique = null; renderHorarios(); };
 $('#cData').onchange = () => { ultimoClique = null; renderHorarios(); atualizarAvisoRecorrencia(); };
  
-function chaveCompromisso(titulo, profId, dataStr){
-  return String(titulo || '').trim().toLowerCase() + '|' + profId + '|' + dataStr;
-}
-function mapaCompromissos(ignorarId){
-  const mapa = {};
-  estado.compromissos.forEach(c => {
-    if (ignorarId && c.id === ignorarId) return;
-    mapa[chaveCompromisso(c.titulo, c.profissional_id, c.data)] = c;
-  });
-  return mapa;
-}
- 
 $('#btnSalvarComp').onclick = async () => {
   const titulo = $('#cTitulo').value.trim();
   if (!titulo){ alert('Informe o nome do compromisso.'); return; }
@@ -1293,91 +1279,15 @@ $('#btnSalvarComp').onclick = async () => {
     projeto_id: estado.projetosSel.length ? estado.projetosSel[0] : null,
     observacoes: $('#cObs').value.trim() || null
   };
-  const dtBase = parseISO(dataBase);
-  const fimAno = new Date(dtBase.getFullYear(), 11, 31);
-
   if (estado.editando){
-    const alvo = estado.editando;
-    const payload = Object.assign({}, base, {
-      data: dataBase,
-      recorrencia: recorrencia || null,
-      alterado_por: quem,
-      alterado_em: agora
-    });
-    const { error } = await db.from('compromissos').update(payload).eq('id', alvo.id);
+    const payload = Object.assign({}, base, { data: dataBase, alterado_por: quem, alterado_em: agora });
+    const { error } = await db.from('compromissos').update(payload).eq('id', estado.editando.id);
     if (error){ alert('Erro ao salvar: ' + error.message); return; }
-
-    if (!recorrencia){
-      if (alvo.recorrencia_id){
-        const { data: resto, error: e2 } = await db.from('compromissos')
-          .select('id, data')
-          .eq('recorrencia_id', alvo.recorrencia_id);
-        if (e2){ alert('Erro ao ajustar a série: ' + e2.message); return; }
-        const apagar = (resto || []).filter(r => r.data > dataBase).map(r => r.id);
-        if (apagar.length){
-          const { error: e3 } = await db.from('compromissos').delete().in('id', apagar);
-          if (e3){ alert('Erro ao ajustar a série: ' + e3.message); return; }
-        }
-      }
-      fecharModais();
-      await carregarCompromissos();
-      renderTudo();
-      return;
-    }
-
-    const recId = alvo.recorrencia_id || (crypto.randomUUID ? crypto.randomUUID() : 'rec-' + Date.now() + '-' + Math.random().toString(16).slice(2));
-    const { error: eSerie } = await db.from('compromissos')
-      .update({ recorrencia_id: recId, recorrencia_fim: iso(fimAno) })
-      .eq('id', alvo.id);
-    if (eSerie){ alert('Erro ao ajustar a série: ' + eSerie.message); return; }
-
-    const desejadas = gerarDatasRecorrencia(dataBase, recorrencia, fimAno);
-    const { data: serieAtual, error: eLista } = await db.from('compromissos')
-      .select('id, data')
-      .eq('recorrencia_id', recId);
-    if (eLista){ alert('Erro ao ajustar a série: ' + eLista.message); return; }
-
-    const existentes = {};
-    (serieAtual || []).forEach(r => { if (r.id !== alvo.id) existentes[r.data] = r.id; });
-
-    const remover = [];
-    Object.keys(existentes).forEach(d => {
-      if (d > dataBase && !desejadas.includes(d)) remover.push(existentes[d]);
-    });
-    if (remover.length){
-      const { error: e4 } = await db.from('compromissos').delete().in('id', remover);
-      if (e4){ alert('Erro ao ajustar a série: ' + e4.message); return; }
-      Object.keys(existentes).forEach(d => {
-        if (remover.includes(existentes[d])) delete existentes[d];
-      });
-    }
-
-    const chaves = mapaCompromissos(alvo.id);
-    const novas = [];
-    desejadas.forEach(d => {
-      if (d === dataBase) return;
-      if (existentes[d]) return;
-      if (chaves[chaveCompromisso(titulo, profId, d)]) return;
-      novas.push(Object.assign({}, base, {
-        data: d,
-        recorrencia: recorrencia,
-        recorrencia_id: recId,
-        recorrencia_fim: iso(fimAno),
-        criado_por: quem,
-        criado_em_por: agora
-      }));
-    });
-    if (novas.length){
-      const { error: e5 } = await db.from('compromissos').insert(novas);
-      if (e5){ alert('Erro ao criar as datas da série: ' + e5.message); return; }
-    }
     fecharModais();
     await carregarCompromissos();
     renderTudo();
-    alert(novas.length + (novas.length === 1 ? ' nova data criada' : ' novas datas criadas') + ' até 31/12/' + dtBase.getFullYear() + '.');
     return;
   }
-
   if (!recorrencia){
     const payload = Object.assign({}, base, { data: dataBase, criado_por: quem, criado_em_por: agora });
     const { error } = await db.from('compromissos').insert(payload);
@@ -1387,34 +1297,25 @@ $('#btnSalvarComp').onclick = async () => {
     renderTudo();
     return;
   }
-
+  const dtBase = parseISO(dataBase);
+  const fimAno = new Date(dtBase.getFullYear(), 11, 31);
   const datas = gerarDatasRecorrencia(dataBase, recorrencia, fimAno);
   if (datas.length === 0){ alert('Nenhuma data gerada.'); return; }
   const recId = (crypto.randomUUID ? crypto.randomUUID() : 'rec-' + Date.now() + '-' + Math.random().toString(16).slice(2));
-  const chaves = mapaCompromissos(null);
-  const linhas = datas
-    .filter(d => !chaves[chaveCompromisso(titulo, profId, d)])
-    .map(d => Object.assign({}, base, {
-      data: d,
-      recorrencia: recorrencia,
-      recorrencia_id: recId,
-      recorrencia_fim: iso(fimAno),
-      criado_por: quem,
-      criado_em_por: agora
-    }));
-  if (linhas.length === 0){
-    alert('Todas as datas já tinham este compromisso. Nada foi criado.');
-    fecharModais();
-    await carregarCompromissos();
-    renderTudo();
-    return;
-  }
+  const linhas = datas.map(d => Object.assign({}, base, {
+    data: d,
+    recorrencia,
+    recorrencia_id: recId,
+    recorrencia_fim: iso(fimAno),
+    criado_por: quem,
+    criado_em_por: agora
+  }));
   const { error } = await db.from('compromissos').insert(linhas);
   if (error){ alert('Erro ao salvar: ' + error.message); return; }
   fecharModais();
   await carregarCompromissos();
   renderTudo();
-  alert(linhas.length + ' compromissos criados até 31/12/' + dtBase.getFullYear() + '.');
+  alert(datas.length + ' compromissos criados até 31/12/' + dtBase.getFullYear() + '.');
 };
  
 $('#btnExcluirComp').onclick = async () => {
