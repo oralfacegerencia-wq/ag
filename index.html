@@ -407,11 +407,12 @@ const LIMITE_SEGURANCA = 60000;
 const HORAS = [];
 for (let h = 8; h <= 18; h++) {
   for (let m = 0; m < 60; m += 15) {
-    if (h === 18 && m > 0) break;
+    if (h === 18 && m > 0) { HORAS.push('18:24'); break; }
     HORAS.push(String(h).padStart(2,'0') + ':' + String(m).padStart(2,'0'));
   }
 }
 const ALTURA_CEL = 44;
+function ehDiaFechado(dt){ const g = dt.getDay(); return g === 0 || g === 6; }
 const CORES = ['#3b82f6','#6b7280','#15803d','#8b5cf6','#ec4899','#22c55e','#eab308','#a78bfa','#f97316','#0ea5e9','#ef4444','#14b8a6'];
 const CORES_PROJ = ['#8b5cf6','#6366f1','#0ea5e9','#14b8a6','#22c55e','#eab308','#f97316','#ef4444','#ec4899','#64748b'];
  
@@ -483,7 +484,7 @@ function calcularJanela(d){
 /* ================= APOIO ================= */
 function ehDomingoStr(dataStr){
   if (!dataStr) return false;
-  return parseISO(dataStr).getDay() === 0;
+  const g = parseISO(dataStr).getDay(); return g === 0 || g === 6;
 }
 function horasDoCompromisso(c){
   if (Array.isArray(c.horarios) && c.horarios.length) return [...c.horarios].sort();
@@ -676,7 +677,7 @@ function renderMiniCal(){
     const cls = [];
     if (iso(dt) === iso(hoje)) cls.push('hoje');
     if (iso(dt) === iso(estado.dataSel)) cls.push('sel');
-    if (dt.getDay() === 0) cls.push('dom');
+    if (ehDiaFechado(dt)) cls.push('dom');
     html += '<button class="' + cls.join(' ') + '" data-dia="' + iso(dt) + '">' + d + '</button>';
   }
   $('#diasMini').innerHTML = html;
@@ -916,18 +917,19 @@ function posicionarEvento(el, it){
  
 function renderGradeDia(grade, profs){
   grade.style.gridTemplateColumns = '64px repeat(' + profs.length + ', minmax(150px, 1fr))';
+    const diaFech = ehDiaFechado(estado.dataSel);
   let html = '<div class="cab col-hora-vazia"></div>';
   profs.forEach(p => {
     const qtd = estado.compromissos.filter(c => c.profissional_id === p.id && c.data === iso(estado.dataSel)).length;
-    html += `<div class="cab col-prof"><div class="n" style="color:${p.cor}">${esc(p.nome)}</div><div class="c">Compromissos: ${qtd}</div></div>`;
+    html += `<div class="cab col-prof${diaFech?' fechado':''}"><div class="n" style="color:${p.cor}">${esc(p.nome)}</div><div class="c">${diaFech?'Fechado':'Compromissos: ' + qtd}</div></div>`;
   });
   HORAS.forEach(h => {
     html += `<div class="cel hora">${h}</div>`;
-    profs.forEach(p => { html += `<div class="cel" data-hora="${h}" data-prof="${p.id}"></div>`; });
+    profs.forEach(p => { html += `<div class="cel${diaFech?' fechado':''}" data-hora="${h}" data-prof="${p.id}"></div>`; });
   });
   grade.innerHTML = html;
   profs.forEach(p => {
-    const doDia = estado.compromissos.filter(c => c.profissional_id === p.id && c.data === iso(estado.dataSel));
+    const doDia = diaFech ? [] : estado.compromissos.filter(c => c.profissional_id === p.id && c.data === iso(estado.dataSel));
     const itens = calcularColunas(doDia);
     itens.forEach(it => {
       const c = it.comp;
@@ -944,6 +946,7 @@ function renderGradeDia(grade, profs){
   grade.querySelectorAll('.cel[data-hora]').forEach(cel => {
     cel.onclick = e => {
       if (e.target.closest('.evento')) return;
+      if (cel.classList.contains('fechado')) return;
       abrirModalComp(null, cel.dataset.prof, cel.dataset.hora);
     };
   });
@@ -956,20 +959,20 @@ function renderGradeSemana(grade, profs){
   grade.style.gridTemplateColumns = '64px repeat(7, minmax(130px, 1fr))';
   let html = '<div class="cab col-hora-vazia"></div>';
   dias.forEach(d => {
-    const dom = d.getDay() === 0;
+    const dom = ehDiaFechado(d);
     const hoje = iso(d) === iso(new Date());
     html += `<div class="cab col-prof${dom?' fechado':''}" style="${hoje&&!dom?'background:#fff7ed':''}"><div class="n">${DIAS[d.getDay()].slice(0,3)}</div><div class="c">${dom?'Fechado':pad(d.getDate())+'/'+pad(d.getMonth()+1)}</div></div>`;
   });
   HORAS.forEach(h => {
     html += `<div class="cel hora">${h}</div>`;
     dias.forEach(d => {
-      const dom = d.getDay() === 0;
+      const dom = ehDiaFechado(d);
       html += `<div class="cel${dom?' fechado':''}" data-hora="${h}" data-data="${iso(d)}"></div>`;
     });
   });
   grade.innerHTML = html;
   dias.forEach(d => {
-    if (d.getDay() === 0) return;
+    if (ehDiaFechado(d)) return;
     const doDia = estado.compromissos.filter(c => c.data === iso(d) && profs.some(p => p.id === c.profissional_id));
     const itens = calcularColunas(doDia);
     itens.forEach(it => {
@@ -1161,7 +1164,7 @@ function gerarDatasRecorrencia(dataInicial, tipo, dataFim){
   const datas = [];
   const d = parseISO(dataInicial);
   const fim = new Date(dataFim);
-  const ehDomingo = dt => dt.getDay() === 0;
+  const ehDomingo = dt => ehDiaFechado(dt);
   if (tipo === 'diario'){
     const cur = new Date(d);
     while (cur <= fim){
@@ -1199,7 +1202,7 @@ function atualizarAvisoRecorrencia(){
   const dt = parseISO(dataBase);
   const fim = new Date(dt.getFullYear(), 11, 31);
   const qtd = gerarDatasRecorrencia(dataBase, v, fim).length;
-  aviso.textContent = qtd + ' ocorrências serão criadas até 31/12/' + dt.getFullYear() + ' (domingos não incluídos).';
+  aviso.textContent = qtd + ' ocorrências serão criadas até 31/12/' + dt.getFullYear() + ' (sábados e domingos não incluídos).';
 }
 $('#cRecorrencia').onchange = atualizarAvisoRecorrencia;
  
@@ -1245,7 +1248,7 @@ $('#btnSalvarComp').onclick = async () => {
   if (!profId){ alert('Cadastre um profissional primeiro.'); return; }
   const dataBase = $('#cData').value;
   if (ehDomingoStr(dataBase)){
-    alert('A clínica não abre aos domingos. Escolha outra data.');
+    alert('A clínica não abre aos sábados e domingos. Escolha outra data.');
     return;
   }
   const diaInteiro = $('#cDiaInteiro').checked;
@@ -1451,7 +1454,7 @@ function montarImpressao(){
   const hoje = new Date();
   let cab = '<tr><th style="width:42px">Hora</th>';
   dias.forEach(d => {
-    const dom = d.getDay() === 0;
+    const dom = ehDiaFechado(d);
     cab += `<th class="${dom?'fechado':''}">${DIAS[d.getDay()].slice(0,3)}<br>${dom?'Fechado':pad(d.getDate())+'/'+pad(d.getMonth()+1)}</th>`;
   });
   cab += '</tr>';
@@ -1459,7 +1462,7 @@ function montarImpressao(){
   HORAS.forEach(h => {
     linhas += `<tr><td class="hora">${h}</td>`;
     dias.forEach(d => {
-      const dom = d.getDay() === 0;
+      const dom = ehDiaFechado(d);
       if (dom){ linhas += '<td class="dia fechado"></td>'; return; }
       const doDia = estado.compromissos.filter(c =>
         c.data === iso(d) &&
