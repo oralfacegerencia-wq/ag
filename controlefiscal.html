@@ -1,1 +1,1397 @@
-
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Controle Fiscal — Painel de Pagamentos</title>
+<link rel="stylesheet" href="./Controle Fiscal — Painel de Pagamentos_files/css2">
+<link rel="stylesheet" href="./Controle Fiscal — Painel de Pagamentos_files/shell.css">
+<script src="./Controle Fiscal — Painel de Pagamentos_files/shell.js.download"></script>
+<script src="./Controle Fiscal — Painel de Pagamentos_files/xlsx.mini.min.js.download"></script>
+<style>
+:root {
+--accent: #4F46E5;
+--accent-text: #4338CA;
+--accent-contrast: #ffffff;
+--amber: #F59E0B;
+--blue: #3B82F6;
+--green: #10B981;
+--red: #EF4444;
+--sidebar: #0F172A;
+--content-bg: #F4F6FA;
+--card-border: #E2E8F0;
+--muted: #64748B;
+font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--content-bg); color: #0F172A; min-height: 100vh; }
+.app { display: flex; min-height: 100vh; }
+.sidebar { width: 250px; flex-shrink: 0; background: var(--sidebar); color: #e2e8f0; display: flex; flex-direction: column; position: sticky; top: 0; height: 100vh; padding: 20px 14px; }
+.brand { display: flex; align-items: center; gap: 12px; padding: 4px 8px 22px; border-bottom: 1px solid rgba(255,255,255,0.08); margin-bottom: 16px; }
+.brand-icon { width: 40px; height: 40px; border-radius: 10px; background: var(--accent); display: grid; place-items: center; color: #fff; flex-shrink: 0; }
+.brand-title { font-weight: 700; font-size: 1rem; color: #fff; margin: 0; }
+.brand-sub { font-size: 0.75rem; color: #94a3b8; margin: 2px 0 0; }
+.nav { display: flex; flex-direction: column; gap: 4px; flex: 1; }
+.nav-item { position: relative; display: flex; align-items: center; gap: 12px; padding: 11px 14px; border-radius: 10px; color: #cbd5e1; background: transparent; border: 0; font: inherit; font-size: 0.92rem; cursor: pointer; text-align: left; transition: background 0.2s ease, color 0.2s ease; }
+.nav-item:hover { background: rgba(255,255,255,0.06); color: #fff; }
+.nav-item:focus-visible, .btn:focus-visible, .input:focus-visible, select:focus-visible, button:focus-visible { outline: 3px solid #a5b4fc; outline-offset: 2px; }
+.nav-item[aria-current="page"] { background: rgba(79,70,229,0.25); color: #fff; }
+.nav-item[aria-current="page"]::before { content: ""; position: absolute; left: 0; top: 8px; bottom: 8px; width: 4px; border-radius: 0 4px 4px 0; background: #818cf8; }
+.nav-item svg { width: 20px; height: 20px; flex-shrink: 0; }
+.sidebar-footer { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 14px; }
+.cfg-btn { width: 100%; display: flex; align-items: center; gap: 10px; padding: 11px 14px; border-radius: 10px; background: rgba(255,255,255,0.06); color: #fff; border: 1px solid rgba(255,255,255,0.1); font: inherit; cursor: pointer; transition: background 0.2s; }
+.cfg-btn:hover { background: rgba(255,255,255,0.12); }
+.main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.topbar { position: sticky; top: 0; z-index: 30; background: #fff; border-bottom: 1px solid var(--card-border); padding: 14px 28px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.topbar h1 { font-size: 1.15rem; margin: 0; font-weight: 700; }
+.topbar-sub { font-size: 0.8rem; color: var(--muted); margin: 2px 0 0; }
+.topbar-right { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.conn { display: inline-flex; align-items: center; gap: 8px; font-size: 0.85rem; color: #334155; padding: 6px 12px; border-radius: 999px; background: #f1f5f9; }
+.dot { width: 9px; height: 9px; border-radius: 50%; background: #94a3b8; }
+.dot.ok { background: var(--green); box-shadow: 0 0 0 3px rgba(16,185,129,0.2); }
+.content { padding: 24px 28px 40px; flex: 1; }
+.card { background: #fff; border: 1px solid var(--card-border); border-radius: 12px; box-shadow: 0 1px 2px rgba(15,23,42,0.04); padding: 20px; margin-bottom: 20px; }
+.card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+.card-title { font-size: 1rem; font-weight: 700; margin: 0; }
+.card-sub { font-size: 0.82rem; color: var(--muted); margin: 3px 0 0; }
+.muted { color: var(--muted); }
+.small { font-size: 0.78rem; color: var(--muted); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 38px; padding: 0 16px; border-radius: 9px; border: 1px solid transparent; font: inherit; font-size: 0.88rem; font-weight: 600; cursor: pointer; transition: background 0.2s, border-color 0.2s, transform 0.1s; background: var(--accent); color: #fff; }
+.btn:hover { background: #4338ca; }
+.btn:active { transform: translateY(1px); }
+.btn.sec { background: #fff; color: #0F172A; border-color: var(--card-border); }
+.btn.sec:hover { background: #f8fafc; }
+.btn.danger { background: #fff; color: #b91c1c; border-color: #fecaca; }
+.btn.danger:hover { background: #fef2f2; }
+.btn.ghost { background: transparent; color: var(--muted); }
+.btn.ghost:hover { background: #f1f5f9; color: #0F172A; }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn.icon { width: 34px; height: 34px; padding: 0; }
+.btn svg { width: 16px; height: 16px; }
+.input, select.input { width: 100%; height: 38px; padding: 0 12px; border: 1px solid #cbd5e1; border-radius: 9px; font: inherit; font-size: 0.9rem; background: #fff; color: #0F172A; }
+.input:focus { border-color: var(--accent); }
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field label { font-size: 0.85rem; font-weight: 600; color: #334155; }
+.field .helper { font-size: 0.76rem; color: var(--muted); }
+.row-inputs { display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-end; }
+.row-inputs > .field { flex: 1; min-width: 180px; }
+.grid-kpi { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; margin-bottom: 20px; }
+.kpi { background: #fff; border: 1px solid var(--card-border); border-radius: 12px; padding: 18px; }
+.kpi-label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.kpi-value { font-size: 1.6rem; font-weight: 700; margin: 8px 0 4px; font-variant-numeric: tabular-nums; }
+.kpi-cap { font-size: 0.78rem; color: var(--muted); }
+.pos { color: var(--green); }
+.neg { color: var(--red); }
+.badge { display: inline-flex; align-items: center; padding: 2px 9px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.03em; }
+.badge.nf { background: #fef3c7; color: #92400e; }
+.badge.rs { background: #dbeafe; color: #1e40af; }
+.badge.neutral { background: #f1f5f9; color: #475569; }
+.badge.ok { background: #d1fae5; color: #065f46; }
+.badge.eyebrow { background: #eef2ff; color: #4338ca; text-transform: uppercase; }
+.table-wrap { overflow-x: auto; border: 1px solid var(--card-border); border-radius: 10px; }
+table.dt { width: 100%; border-collapse: collapse; font-size: 0.87rem; background: #fff; }
+table.dt th, table.dt td { padding: 11px 12px; border-bottom: 1px solid #eef2f7; text-align: left; white-space: nowrap; }
+table.dt th { background: #f8fafc; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.05em; color: #475569; font-weight: 700; }
+table.dt th.sortable { cursor: pointer; user-select: none; }
+table.dt th.sortable:hover { color: var(--accent-text); }
+table.dt td.num, table.dt th.num { text-align: right; font-variant-numeric: tabular-nums; }
+table.dt tfoot td { font-weight: 700; background: #eef2ff; border-bottom: 0; }
+table.dt tbody tr:hover { background: #fafbff; }
+.empty { text-align: center; padding: 40px 20px; color: var(--muted); }
+.empty .ico { width: 52px; height: 52px; margin: 0 auto 12px; color: #94a3b8; }
+.empty h3 { color: #0F172A; margin: 0 0 6px; font-size: 1rem; }
+.empty p { margin: 0 0 14px; font-size: 0.88rem; }
+.skeleton { background: linear-gradient(90deg, #eef2f7 25%, #f8fafc 50%, #eef2f7 75%); background-size: 200% 100%; animation: sk 1.2s infinite; border-radius: 8px; height: 16px; margin: 10px 0; }
+@keyframes sk { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+.spinner { width: 18px; height: 18px; border: 2px solid #c7d2fe; border-top-color: var(--accent); border-radius: 50%; animation: spin 0.8s linear infinite; display: inline-block; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.dropzone { border: 2px dashed #a5b4fc; border-radius: 14px; background: #f8faff; padding: 48px 20px; text-align: center; cursor: pointer; transition: background 0.2s, border-color 0.2s; }
+.dropzone:hover, .dropzone.over { background: #eef2ff; border-color: var(--accent); }
+.dropzone:focus-visible { outline: 3px solid #a5b4fc; outline-offset: 2px; }
+.dropzone .ico { width: 56px; height: 56px; margin: 0 auto 12px; color: var(--accent); }
+.dropzone h3 { margin: 0 0 6px; font-size: 1.02rem; }
+.progress { height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin: 12px 0 6px; }
+.progress > div { height: 100%; background: var(--accent); width: 0; transition: width 0.25s ease; }
+.summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin: 14px 0; }
+.summary-item { background: #f8fafc; border: 1px solid var(--card-border); border-radius: 10px; padding: 12px; }
+.summary-item b { display: block; font-size: 1.2rem; font-variant-numeric: tabular-nums; }
+.chart-legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 0.82rem; margin-bottom: 14px; }
+.chart-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.sw { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+.bar-chart { display: flex; align-items: flex-end; gap: 18px; height: 180px; padding: 6px 4px 0; overflow-x: auto; border-bottom: 1px solid #cbd5e1; }
+.bar-group { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 6px; min-width: 64px; height: 100%; }
+.bars { display: flex; align-items: flex-end; gap: 4px; height: 100%; }
+.bar { width: 16px; border-radius: 4px 4px 0 0; min-height: 2px; transition: height 0.4s ease; }
+.bar.p { background: var(--accent); }
+.bar.n { background: var(--amber); }
+.bar.r { background: var(--blue); }
+.bar-label { font-size: 0.74rem; color: var(--muted); padding-bottom: 6px; white-space: nowrap; }
+.pager { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 14px; font-size: 0.85rem; }
+.pager-btns { display: flex; gap: 8px; align-items: center; }
+.toast-wrap { position: fixed; right: 20px; bottom: 20px; z-index: 200; display: flex; flex-direction: column; gap: 10px; max-width: 360px; }
+.toast { background: #fff; border-left: 4px solid var(--blue); border-radius: 10px; box-shadow: 0 10px 25px rgba(15,23,42,0.15); padding: 12px 16px; font-size: 0.88rem; animation: tin 0.25s ease; }
+.toast.success { border-left-color: var(--green); }
+.toast.error { border-left-color: var(--red); }
+@keyframes tin { from { transform: translateY(8px); opacity: 0; } to { transform: none; opacity: 1; } }
+.conn-results { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; font-size: 0.88rem; }
+.conn-results div { padding: 10px 12px; border-radius: 8px; background: #f8fafc; border: 1px solid var(--card-border); }
+.modal-bg { position: fixed; inset: 0; background: rgba(15,23,42,0.45); display: none; align-items: center; justify-content: center; z-index: 150; padding: 16px; }
+.modal-bg.open { display: flex; }
+.modal { background: #fff; border-radius: 14px; width: 100%; max-width: 520px; padding: 24px; box-shadow: 0 20px 50px rgba(15,23,42,0.3); max-height: 90vh; overflow-y: auto; }
+.modal h2 { margin: 0 0 4px; font-size: 1.1rem; }
+.modal .stack { display: flex; flex-direction: column; gap: 14px; margin-top: 16px; }
+.pw-wrap { position: relative; }
+.pw-wrap .input { padding-right: 76px; }
+.pw-wrap button { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); height: 26px; padding: 0 8px; font: inherit; font-size: 0.75rem; font-weight: 600; border: 0; background: #eef2ff; color: var(--accent-text); border-radius: 6px; cursor: pointer; }
+.modal-actions { display: flex; justify-content: flex-end; gap: 10px; flex-wrap: wrap; margin-top: 20px; }
+.sort-arrow { font-size: 0.7rem; margin-left: 4px; color: var(--accent-text); }
+.sel-inline { height: 30px; font-size: 0.82rem; padding: 0 8px; border-radius: 7px; border: 1px solid #cbd5e1; background: #fff; }
+.sel-inline:disabled { background: #f1f5f9; color: #94a3b8; }
+.warn-box { background: #fffbeb; border: 1px solid #fde68a; color: #92400e; border-radius: 10px; padding: 12px 14px; font-size: 0.86rem; margin-bottom: 14px; }
+.ctrl-filter { background: #fff; border: 1px solid var(--card-border); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+.ctrl-search { position: relative; width: 100%; }
+.ctrl-search svg { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); width: 18px; height: 18px; color: #94a3b8; pointer-events: none; }
+.ctrl-search input { width: 100%; height: 44px; padding: 0 16px 0 42px; border: 1px solid #E2E8F0; border-radius: 10px; background: #fff; font: inherit; font-size: 0.92rem; color: #0F172A; }
+.ctrl-search input:focus { border-color: #0F766E; outline: 2px solid rgba(15,118,110,0.25); outline-offset: 0; }
+.ctrl-row2 { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 12px; }
+.ctrl-checks { display: flex; gap: 18px; flex-wrap: wrap; align-items: center; }
+.ctrl-checks label { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: #334155; cursor: pointer; }
+.ctrl-checks input[type="checkbox"] { width: 16px; height: 16px; accent-color: #0F766E; cursor: pointer; }
+.ctrl-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+.ctrl-apply { background: #0F766E; color: #fff; border: 0; border-radius: 8px; padding: 10px 20px; font: inherit; font-weight: 500; cursor: pointer; transition: background 0.2s; }
+.ctrl-apply:hover { background: #115E59; }
+.ctrl-clear { background: #fff; color: #334155; border: 1px solid #CBD5E1; border-radius: 8px; padding: 10px 20px; font: inherit; cursor: pointer; }
+.ctrl-clear:hover { background: #f8fafc; }
+.ctrl-status { display: flex; align-items: center; gap: 8px; font-size: 12px; color: #64748B; margin: 0 0 10px; flex-wrap: wrap; }
+.ctrl-badge { background: #F0FDFA; color: #0F766E; border-radius: 999px; padding: 2px 9px; font-size: 11px; font-weight: 600; }
+.ctrl-empty { text-align: center; padding: 32px 16px; color: var(--muted); }
+.ctrl-empty b { display: block; color: #0F172A; font-size: 1rem; margin-bottom: 4px; }
+.ctrl-empty p { margin: 0 0 12px; font-size: 13px; }
+.filters { display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-end; margin-bottom: 14px; }
+.filters .field { min-width: 170px; flex: 1; }
+.filter-meta { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+.empty-sub { font-size: 0.82rem; color: var(--muted); margin: -2px 0 14px; }
+@media (max-width: 860px) {
+.ctrl-row2 { flex-direction: column; align-items: stretch; }
+.ctrl-checks { flex-direction: column; align-items: flex-start; }
+.ctrl-btns { width: 100%; }
+.ctrl-btns button { flex: 1; width: 100%; min-height: 44px; }
+.filters { flex-direction: column; align-items: stretch; }
+.filters .field { min-width: 0; width: 100%; }
+.filters .field .input, .filters select.input { height: 44px; }
+.filters .row-inputs { width: 100%; display: flex; flex-direction: column; }
+.filters .row-inputs .btn { width: 100%; height: 44px; }
+}
+.ctrl-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
+.ctrl-head h2 { font-size: 26px; font-weight: 700; color: #0F172A; margin: 0; line-height: 1.2; }
+.ctrl-head p { font-size: 14px; color: #64748B; margin: 4px 0 0; }
+.ctrl-new { background: #0F766E; color: #fff; border: 0; border-radius: 8px; padding: 10px 18px; font: inherit; font-weight: 500; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: background 0.2s; }
+.ctrl-new:hover { background: #115E59; }
+.ctrl-kpis { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin-bottom: 12px; }
+.ctrl-kpi { background: #fff; border: 1px solid #E2E8F0; border-radius: 12px; padding: 18px; box-shadow: 0 1px 2px rgba(15,23,42,0.04); }
+.ctrl-kpi .lbl { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #64748B; }
+.ctrl-kpi .val { font-size: 24px; font-weight: 700; color: #0F172A; margin-top: 8px; font-variant-numeric: tabular-nums; }
+.ctrl-kpi .val.teal { color: #0F766E; }
+.ctrl-kpi .val.red { color: #EF4444; }
+.ctrl-kpi .aux { font-size: 12px; color: #64748B; margin-top: 4px; }
+@media (max-width: 1200px) { .ctrl-kpis { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 760px) { .ctrl-kpis { grid-template-columns: 1fr; } }
+.ctrl-source { background: #fff; border: 1px solid #E2E8F0; border-radius: 10px; padding: 12px 16px; font-size: 12px; color: #64748B; margin-bottom: 20px; }
+.ctrl-cadastro { display: none; margin-bottom: 20px; }
+.ctrl-cadastro.open { display: block; }
+.ctrl-cadastro-actions { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+.ctrl-close { background: #fff; color: #334155; border: 1px solid #CBD5E1; border-radius: 8px; padding: 10px 20px; font: inherit; cursor: pointer; }
+@media (max-width: 860px) {
+.ctrl-head { flex-direction: column; align-items: stretch; }
+.ctrl-new { width: 100%; justify-content: center; min-height: 44px; }
+}
+.kpi-row-cols { display: grid; grid-template-columns: 1fr; gap: 20px; }
+@media (min-width: 1100px) { .kpi-row-cols { grid-template-columns: 1.4fr 1fr; } }
+.shell-footer-line { font-size: 0.78rem; color: var(--muted); text-align: center; padding-top: 10px; }
+.chip-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.preset { font-size: 0.8rem; padding: 4px 10px; }
+@media (max-width: 860px) {
+.app { flex-direction: column; }
+.sidebar { width: 100%; height: auto; position: sticky; top: 0; z-index: 40; flex-direction: row; align-items: center; padding: 10px 12px; gap: 10px; overflow-x: auto; }
+.brand { border: 0; margin: 0; padding: 0; flex-shrink: 0; }
+.brand-sub { display: none; }
+.nav { flex-direction: row; flex: 0 0 auto; overflow-x: auto; gap: 6px; }
+.nav-item { white-space: nowrap; padding: 9px 12px; }
+.nav-item[aria-current="page"]::before { display: none; }
+.nav-item[aria-current="page"] { box-shadow: inset 0 -3px 0 #818cf8; }
+.sidebar-footer { border: 0; padding: 0; flex-shrink: 0; }
+.cfg-btn span.lbl { display: none; }
+.content { padding: 16px; }
+.topbar { padding: 12px 16px; }
+}
+@media print {
+.sidebar, .topbar, .btn, .toast-wrap, .modal-bg, .filters, .pager, .dropzone, .no-print { display: none !important; }
+.main, .content { padding: 0; }
+body { background: #fff; }
+.card { box-shadow: none; border: 1px solid #ccc; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" aria-label="Menu principal">
+<div class="brand">
+<div class="brand-icon" aria-hidden="true">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M3 10h18"></path><path d="M8 15h3"></path></svg>
+</div>
+<div>
+<p class="brand-title">Controle Fiscal</p>
+<p class="brand-sub">Gestão de pagamentos</p>
+</div>
+</div>
+<nav class="nav" id="nav">
+<button class="nav-item" data-tab="upload">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path><path d="M14 3v6h6"></path><path d="M12 17v-6"></path><path d="M9 14l3-3 3 3"></path></svg>
+<span>Upload</span>
+</button>
+<button class="nav-item" data-tab="dashboard">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10"></path><path d="M10 20V4"></path><path d="M16 20v-7"></path><path d="M22 20H2"></path></svg>
+<span>Dashboard</span>
+</button>
+<button class="nav-item" data-tab="controle" aria-current="page">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 4-6 8-6s8 2 8 6"></path></svg>
+<span>Controle</span>
+</button>
+<button class="nav-item" data-tab="pagamentos">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"></rect><circle cx="12" cy="12" r="2.5"></circle><path d="M6 10v4M18 10v4"></path></svg>
+<span>Pagamentos</span>
+</button>
+</nav>
+<div class="sidebar-footer">
+<button class="cfg-btn" id="openConfigBtn" aria-label="Configuração">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+<span class="lbl">Configuração</span>
+</button>
+</div>
+</aside>
+<div class="main">
+<header class="topbar">
+<div>
+<h1 id="tabTitle">Controle</h1>
+<p class="topbar-sub" id="tabSub">Cadastre clientes e acompanhe o saldo fiscal de cada um</p>
+</div>
+<div class="topbar-right">
+<span class="conn" id="connStatus"><span class="dot ok" id="connDot"></span><span id="connText">Conectado</span></span>
+<button class="btn sec" id="refreshBtn">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"></path><path d="M21 4v5h-5"></path></svg>
+Atualizar
+</button>
+</div>
+</header>
+<main class="content" id="content" aria-live="polite">
+<!-- Conteúdo inicial: é substituído por render() no carregamento. -->
+<div class="ctrl-head">
+<div><h2>Controle</h2><p>Cadastro de clientes e situação financeira</p></div>
+<button type="button" class="ctrl-new" id="ctrlNewBtn" aria-expanded="false">+ Cadastrar cliente</button>
+</div>
+<div class="ctrl-kpis">
+<div class="ctrl-kpi"><div class="lbl">Total de clientes</div><div class="val">—</div></div>
+<div class="ctrl-kpi"><div class="lbl">Total pago</div><div class="val">—</div></div>
+<div class="ctrl-kpi"><div class="lbl">Total em notas</div><div class="val">—</div></div>
+<div class="ctrl-kpi"><div class="lbl">Total em recibos</div><div class="val teal">—</div></div>
+<div class="ctrl-kpi"><div class="lbl">Saldo geral</div><div class="val teal">—</div></div>
+</div>
+</main>
+</div>
+</div>
+<!-- Modal configuração -->
+<div class="modal-bg" id="cfgModal" role="dialog" aria-modal="true" aria-labelledby="cfgTitle">
+<div class="modal">
+<h2 id="cfgTitle">Configuração do Supabase</h2>
+<p class="small">A URL e a chave anon ficam salvas apenas neste navegador (localStorage).</p>
+<div class="stack">
+<div class="field">
+<label for="cfgUrl">URL do projeto</label>
+<input class="input" id="cfgUrl" type="url" placeholder="https://xxxxx.supabase.co" autocomplete="off">
+<span class="helper">Encontre em Project Settings → API.</span>
+</div>
+<div class="field">
+<label for="cfgKey">Chave anon (public)</label>
+<div class="pw-wrap">
+<input class="input" id="cfgKey" type="password" autocomplete="off" placeholder="eyJhbGciOi...">
+<button type="button" id="toggleKey" aria-label="Mostrar ou ocultar chave">Mostrar</button>
+</div>
+<span class="helper">Use somente a chave pública anon, nunca a service_role.</span>
+</div>
+<div class="row-inputs">
+<button class="btn sec" id="testBtn">Testar conexão</button>
+</div>
+<div class="conn-results" id="connResults"></div>
+</div>
+<div class="modal-actions">
+<button class="btn danger" id="clearCfgBtn">Limpar</button>
+<button class="btn sec" id="closeCfgBtn">Fechar</button>
+<button class="btn" id="saveCfgBtn">Salvar</button>
+</div>
+</div>
+</div>
+<div class="toast-wrap" id="toasts" aria-live="polite"></div>
+<script>
+/* ============================================================
+   Utilidades
+   ============================================================ */
+const BRL = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
+const $ = (sel, root = document) => root.querySelector(sel);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+const fmtMoney = (v) => (v === 0 || v == null ? '—' : BRL.format(v));
+const fmtMoneyRaw = (v) => BRL.format(v || 0);
+const normKey = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
+const normText = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+const onlyDigits = (s) => String(s || '').replace(/\D/g, '');
+function parseMoney(v) {
+if (v == null || v === '') return 0;
+if (typeof v === 'number') return isFinite(v) ? v : 0;
+let s = String(v).replace(/R\$/gi, '').replace(/\s/g, '');
+if (!s) return 0;
+if (s.includes(',') && s.includes('.')) s = s.replace(/\./g, '').replace(',', '.');
+else if (s.includes(',')) s = s.replace(',', '.');
+const n = parseFloat(s);
+return isFinite(n) ? n : 0;
+}
+function normFisco(v) {
+const s = String(v ?? '').trim().toUpperCase();
+if (s === 'NF') return 'NF';
+if (s === 'RS') return 'RS';
+return '';
+}
+function parseDate(v) {
+if (v == null || v === '') return null;
+if (v instanceof Date) return isNaN(v) ? null : v;
+if (typeof v === 'number') {
+const d = new Date(Math.round((v - 25569) * 86400 * 1000));
+return isNaN(d) ? null : d;
+}
+const s = String(v).trim();
+let m = s.match(/^(\d{2})\/(\d{2})\/(\d{4})/);
+if (m) return new Date(+m[3], +m[2] - 1, +m[1]);
+m = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+if (m) return new Date(+m[1], +m[2] - 1, +m[3]);
+const d = new Date(s);
+return isNaN(d) ? null : d;
+}
+const fmtDate = (d) => {
+if (!d) return '—';
+const dt = d instanceof Date ? d : parseDate(d);
+if (!dt) return '—';
+return dt.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' });
+};
+const monthKey = (d) => {
+const dt = d instanceof Date ? d : parseDate(d);
+if (!dt) return null;
+return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}`;
+};
+const monthLabel = (key) => { const [y, m] = key.split('-'); return `${m}/${y}`; };
+const maskCpf = (v) => {
+const d = onlyDigits(v).slice(0, 11);
+return d.replace(/^(\d{3})(\d)/, '$1.$2').replace(/^(\d{3})\.(\d{3})(\d)/, '$1.$2.$3').replace(/\.(\d{3})(\d)/, '.$1-$2');
+};
+function toast(msg, type = 'info') {
+const wrap = $('#toasts');
+const t = document.createElement('div');
+t.className = `toast ${type}`;
+t.setAttribute('role', 'status');
+t.textContent = msg;
+wrap.appendChild(t);
+setTimeout(() => t.remove(), 4000);
+}
+/* ============================================================
+   Configuração e cliente REST
+   ============================================================ */
+const cfg = {
+get url() { return (localStorage.getItem('cf_url') || '').replace(/\/+$/, ''); },
+get key() { return localStorage.getItem('cf_key') || ''; },
+get ok() { return !!(this.url && this.key); }
+};
+function headers(extra = {}) {
+return { apikey: cfg.key, Authorization: `Bearer ${cfg.key}`, 'Content-Type': 'application/json', ...extra };
+}
+async function restFetch(path, opts = {}) {
+const res = await fetch(`${cfg.url}/rest/v1/${path}`, { ...opts, headers: { ...headers(), ...(opts.headers || {}) } });
+if (!res.ok) {
+let text = '';
+try { text = await res.text(); } catch (_) {}
+const err = new Error(text || `HTTP ${res.status}`);
+err.status = res.status;
+err.body = text;
+throw err;
+}
+return res;
+}
+function friendlyError(e) {
+if (!e) return 'Erro desconhecido';
+if (e.status === 401 || e.status === 403) return 'Chave anon inválida ou bloqueada por RLS';
+if (e.status === 404 || /not found|does not exist|relation/i.test(e.body || e.message || '')) return 'Tabela não encontrada';
+if (e instanceof TypeError) return 'Não foi possível conectar (verifique a URL)';
+return (e.body || e.message || 'Erro').slice(0, 180);
+}
+async function fetchAll(table) {
+const out = [];
+const PAGE = 1000;
+let offset = 0;
+for (;;) {
+const res = await restFetch(`${table}?select=*&limit=${PAGE}&offset=${offset}`);
+const batch = await res.json();
+out.push(...batch);
+if (batch.length < PAGE) break;
+offset += PAGE;
+}
+return out;
+}
+/* ============================================================
+   Mapeador tolerante
+   ============================================================ */
+const SYN = {
+status: ['status'],
+lancamento: ['lancamento', 'data_lancamento', 'dtlancamento'],
+vencimento: ['vencimento', 'data_vencimento', 'dtvencimento'],
+pagamento: ['pagamento', 'data_pagamento', 'dtpagamento'],
+paciente: ['paciente', 'nome', 'nome_paciente', 'nomepaciente'],
+forma_pagamento: ['forma_pagamento', 'formapagamento', 'forma'],
+cpf_paciente: ['cpf_paciente', 'cpf', 'cpf_do_paciente', 'cpfdopaciente'],
+cpf_responsavel: ['cpf_responsavel', 'cpfresponsavel', 'cpf_do_responsavel'],
+nome_responsavel: ['nome_responsavel', 'nomeresponsavel', 'responsavel'],
+valor: ['valor', 'valor_pago', 'valorpago'],
+fisco: ['fisco', 'classificacao', 'tipo_fisco'],
+id: ['id']
+};
+function mapRow(raw) {
+const norm = {};
+for (const k of Object.keys(raw)) norm[normKey(k)] = raw[k];
+const out = { _raw: raw };
+for (const field of Object.keys(SYN)) {
+let val;
+for (const s of SYN[field]) {
+const nk = normKey(s);
+if (norm[nk] !== undefined && norm[nk] !== null && norm[nk] !== '') { val = norm[nk]; break; }
+}
+out[field] = val ?? null;
+}
+out.valor = parseMoney(out.valor);
+out.fisco = normFisco(out.fisco);
+out.cpfPac = onlyDigits(out.cpf_paciente);
+out.dtPag = parseDate(out.pagamento);
+out.dtLanc = parseDate(out.lancamento);
+out.dtVenc = parseDate(out.vencimento);
+return out;
+}
+/* ============================================================
+   Estado em memória
+   ============================================================ */
+const state = {
+tab: 'upload',
+lanc: [],
+clientes: [],
+loading: false,
+loaded: false,
+refMode: 'pagamento',
+pag: { fisco: 'todos', forma: 'todas', nome: '', cpf: '', dataDe: '', dataAte: '', sortKey: 'pagamento', sortDir: 'desc', page: 1 },
+ctrlSearch: '',
+ctrlNf: false,
+ctrlRs: false,
+upload: null
+};
+const PAGE_SIZE = 50;
+let cadastroOpen = false;
+async function loadData() {
+if (!cfg.ok) { state.lanc = []; state.clientes = []; state.loaded = false; return; }
+state.loading = true;
+render();
+try {
+const [l, c] = await Promise.all([fetchAll('controle_fiscal'), fetchAll('controle_fiscal_cliente')]);
+state.lanc = l.map(mapRow);
+state.clientes = c.map((r) => {
+const norm = {};
+for (const k of Object.keys(r)) norm[normKey(k)] = r[k];
+return {
+id: norm.id ?? null,
+nome: norm.nome ?? norm.nomecliente ?? '',
+cpf: norm.cpf ?? '',
+cpfDep: norm.cpfdependente ?? norm.cpfdependenteum ?? '',
+cpfDigits: onlyDigits(norm.cpf)
+};
+});
+state.loaded = true;
+setConn(true);
+} catch (e) {
+setConn(false);
+toast(`Falha ao carregar dados: ${friendlyError(e)}`, 'error');
+} finally {
+state.loading = false;
+render();
+}
+}
+function setConn(ok) {
+$('#connDot').classList.toggle('ok', ok);
+$('#connText').textContent = ok ? 'Conectado' : (cfg.ok ? 'Sem conexão' : 'Não configurado');
+}
+/* ============================================================
+   Cálculos
+   ============================================================ */
+function sumBy(list, pred) { return list.reduce((a, r) => a + (pred(r) ? r.valor : 0), 0); }
+function monthlyStats(mode) {
+const map = new Map();
+for (const r of state.lanc) {
+const d = mode === 'lancamento' ? r.dtLanc : mode === 'vencimento' ? r.dtVenc : r.dtPag;
+const k = monthKey(d);
+if (!k) continue;
+if (!map.has(k)) map.set(k, { key: k, count: 0, pag: 0, nf: 0, rs: 0 });
+const m = map.get(k);
+m.count++;
+m.pag += r.valor;
+if (r.fisco === 'NF') m.nf += r.valor;
+if (r.fisco === 'RS') m.rs += r.valor;
+}
+return [...map.values()].sort((a, b) => a.key.localeCompare(b.key));
+}
+function clientStats() {
+return state.clientes.map((c) => {
+const mine = state.lanc.filter((r) => r.cpfPac && r.cpfPac === c.cpfDigits);
+const pag = mine.reduce((a, r) => a + r.valor, 0);
+const nf = mine.filter((r) => r.fisco === 'NF').reduce((a, r) => a + r.valor, 0);
+const rs = mine.filter((r) => r.fisco === 'RS').reduce((a, r) => a + r.valor, 0);
+return { ...c, count: mine.length, pag, nf, rs, saldo: pag - nf - rs };
+});
+}
+/* ============================================================
+   Rotas / renderização
+   ============================================================ */
+const TABS = {
+upload: { title: 'Upload', sub: 'Importe relatórios de pagamento em .xlsx, .xls ou .csv' },
+dashboard: { title: 'Dashboard', sub: 'Resultados de pagamentos, NF e RS mês a mês' },
+controle: { title: 'Controle', sub: 'Cadastre clientes e acompanhe o saldo fiscal de cada um' },
+pagamentos: { title: 'Pagamentos', sub: 'Lançamentos da tabela controle_fiscal com classificação fiscal' }
+};
+function setTab(t) {
+state.tab = t;
+document.querySelectorAll('.nav-item').forEach((b) => {
+if (b.dataset.tab === t) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+});
+$('#tabTitle').textContent = TABS[t].title;
+$('#tabSub').textContent = TABS[t].sub;
+render();
+}
+function notConfigured() {
+return `<div class="card"><div class="empty">
+<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg>
+<h3>Conexão não configurada</h3>
+<p>Informe a URL do projeto Supabase e a chave anon para começar.</p>
+<button class="btn" data-action="open-config">Abrir configuração</button>
+</div></div>`;
+}
+function loadingBlock() {
+return `<div class="card"><div class="card-head"><div><p class="card-title">Carregando dados…</p><p class="card-sub">Buscando registros do Supabase em blocos de 1000.</p></div><span class="spinner" aria-hidden="true"></span></div>
+<div class="skeleton"></div><div class="skeleton" style="width:80%"></div><div class="skeleton" style="width:60%"></div></div>`;
+}
+function render() {
+const c = $('#content');
+if (state.tab !== 'upload' && !cfg.ok) { c.innerHTML = notConfigured(); return; }
+if (state.loading && state.tab !== 'upload') { c.innerHTML = loadingBlock(); return; }
+const views = { upload: viewUpload, dashboard: viewDashboard, controle: viewControle, pagamentos: viewPagamentos };
+c.innerHTML = views[state.tab]();
+bindView();
+}
+/* ---------- ABA UPLOAD ---------- */
+function viewUpload() {
+const up = state.upload;
+return `
+<div class="card">
+<div class="card-head"><div>
+<span class="badge eyebrow">Importação</span>
+<p class="card-title" style="margin-top:8px">Relatório de pagamentos</p>
+<p class="card-sub">Cabeçalhos são detectados automaticamente nas 10 primeiras linhas.</p>
+</div></div>
+<div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Selecionar relatório">
+<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="M7 9l5-5 5 5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+<h3>Arraste o relatório aqui ou clique para selecionar</h3>
+<p class="small">Formatos aceitos: .xlsx, .xls, .csv</p>
+</div>
+<input type="file" id="fileInput" accept=".xlsx,.xls,.csv" hidden>
+<div id="uploadArea">${up ? uploadPreview(up) : ''}</div>
+</div>`;
+}
+function uploadPreview(up) {
+const rows = up.rows;
+const withValor = rows.filter((r) => r.valor > 0).length;
+const nf = rows.filter((r) => r.fisco === 'NF').length;
+const rs = rows.filter((r) => r.fisco === 'RS').length;
+const blank = rows.filter((r) => !r.fisco).length;
+const preview = rows.slice(0, 8).map((r) => `<tr>
+<td>${esc(r.paciente)}</td><td class="mono">${esc(r.cpf_paciente)}</td><td>${fmtDate(r.dtPag) }</td>
+<td class="num">${fmtMoney(r.valor)}</td><td>${fmtFiscoBadge(r.fisco)}</td></tr>`).join('');
+return `
+<div class="summary-grid">
+<div class="summary-item"><span class="small">Arquivo</span><b style="font-size:.9rem;word-break:break-all">${esc(up.name)}</b></div>
+<div class="summary-item"><span class="small">Linhas válidas</span><b>${rows.length}</b></div>
+<div class="summary-item"><span class="small">Com valor</span><b>${withValor}</b></div>
+<div class="summary-item"><span class="small">NF</span><b>${nf}</b></div>
+<div class="summary-item"><span class="small">RS</span><b>${rs}</b></div>
+<div class="summary-item"><span class="small">Em branco</span><b>${blank}</b></div>
+</div>
+<p class="card-sub">Pré-visualização das 8 primeiras linhas</p>
+<div class="table-wrap" style="margin-top:8px"><table class="dt"><thead><tr>
+<th>Paciente</th><th>CPF</th><th>Pagamento</th><th class="num">Valor</th><th>Fisco</th>
+</tr></thead><tbody>${preview || '<tr><td colspan="5" class="empty">Nenhuma linha válida.</td></tr>'}</tbody></table></div>
+<div id="progressBox" hidden>
+<div class="progress"><div id="progressBar"></div></div>
+<p class="small" id="progressText"></p>
+</div>
+<div class="row-inputs" style="margin-top:16px;gap:10px;display:flex;flex-wrap:wrap">
+<button class="btn" id="importBtn" ${rows.length ? '' : 'disabled'}>Importar ${rows.length} registros para controle_fiscal</button>
+<button class="btn sec" id="cancelUploadBtn">Limpar seleção</button>
+</div>`;
+}
+function fmtFiscoBadge(f) {
+if (f === 'NF') return '<span class="badge nf">NF</span>';
+if (f === 'RS') return '<span class="badge rs">RS</span>';
+return '<span class="badge neutral">—</span>';
+}
+const HEADER_HINT = /cpf|valor|paciente|lancamento/;
+function detectHeader(matrix) {
+for (let i = 0; i < Math.min(10, matrix.length); i++) {
+const cells = (matrix[i] || []).map((c) => normKey(c));
+if (cells.some((c) => HEADER_HINT.test(c))) return i;
+}
+return -1;
+}
+function matrixToRows(matrix) {
+const hi = detectHeader(matrix);
+if (hi < 0) return [];
+const headers = matrix[hi].map((h) => String(h ?? '').trim());
+const seenHeader = normKey(headers.join('|'));
+const out = [];
+for (let i = hi + 1; i < matrix.length; i++) {
+const line = matrix[i] || [];
+if (line.every((c) => String(c ?? '').trim() === '')) continue;
+if (normKey(line.map((c) => String(c ?? '')).join('|')) === seenHeader) continue;
+const obj = {};
+headers.forEach((h, idx) => { if (h) obj[h] = line[idx] ?? null; });
+out.push(obj);
+}
+return out;
+}
+function parseCSV(text) {
+const first = text.split(/\r?\n/)[0] || '';
+const sep = (first.match(/;/g) || []).length > (first.match(/,/g) || []).length ? ';' : ',';
+const rows = [];
+let row = [], field = '', q = false;
+for (let i = 0; i < text.length; i++) {
+const ch = text[i];
+if (q) {
+if (ch === '"' && text[i + 1] === '"') { field += '"'; i++; }
+else if (ch === '"') q = false;
+else field += ch;
+} else {
+if (ch === '"') q = true;
+else if (ch === sep) { row.push(field); field = ''; }
+else if (ch === '\n') { row.push(field); rows.push(row); row = []; field = ''; }
+else if (ch === '\r') { /* ignore */ }
+else field += ch;
+}
+}
+if (field.length || row.length) { row.push(field); rows.push(row); }
+return rows;
+}
+function buildPayloadRow(obj) {
+const rec = mapRow(obj);
+return {
+status: rec.status,
+lancamento: rec.lancamento || null,
+vencimento: rec.vencimento || null,
+pagamento: rec.pagamento || null,
+paciente: rec.paciente,
+forma_pagamento: rec.forma_pagamento,
+cpf_paciente: onlyDigits(rec.cpf_paciente) || null,
+cpf_responsavel: onlyDigits(rec.cpf_responsavel) || null,
+nome_responsavel: rec.nome_responsavel,
+valor: rec.valor,
+fisco: rec.fisco || null,
+_rec: rec
+};
+}
+async function handleFile(file) {
+const ext = file.name.toLowerCase().split('.').pop();
+if (!['xlsx', 'xls', 'csv'].includes(ext)) { toast('Formato não suportado. Use .xlsx, .xls ou .csv.', 'error'); return; }
+try {
+let matrix;
+if (ext === 'csv') {
+matrix = parseCSV(await file.text());
+} else {
+if (typeof XLSX === 'undefined') {
+toast('Biblioteca de leitura de planilhas não carregou. Verifique a conexão e tente novamente.', 'error');
+return;
+}
+const buf = await file.arrayBuffer();
+const wb = XLSX.read(buf, { type: 'array', cellDates: true });
+const sheet = wb.Sheets[wb.SheetNames[0]];
+matrix = XLSX.utils.sheet_to_json(sheet, { header: 1, raw: true, defval: null });
+}
+const objs = matrixToRows(matrix);
+if (!objs.length) { toast('Cabeçalho não encontrado. Verifique se o arquivo possui colunas como CPF, Valor ou Paciente.', 'error'); return; }
+const rows = objs.map(buildPayloadRow).filter((r) => r.paciente || r.valor || r.cpf_paciente);
+state.upload = { name: file.name, rows, raw: objs };
+render();
+toast(`${rows.length} linhas lidas de ${file.name}`, 'info');
+} catch (e) {
+toast(`Erro ao ler arquivo: ${e.message || e}`, 'error');
+}
+}
+async function insertWithRetry(batch, ignored) {
+let payload = batch.map(({ _rec, ...rest }) => rest);
+for (let attempt = 0; attempt < 7; attempt++) {
+try {
+await restFetch('controle_fiscal', { method: 'POST', headers: { Prefer: 'return=minimal' }, body: JSON.stringify(payload) });
+return;
+} catch (e) {
+const m = (e.body || '').match(/Could not find the '([^']+)' column/i);
+if (m && attempt < 6) {
+const col = m[1];
+ignored.add(col);
+payload = payload.map((r) => { const copy = { ...r }; delete copy[col]; return copy; });
+continue;
+}
+throw e;
+}
+}
+}
+async function importUpload() {
+const up = state.upload;
+if (!up || !up.rows.length) return;
+if (!cfg.ok) { toast('Configure a conexão antes de importar.', 'error'); return; }
+const btn = $('#importBtn');
+btn.disabled = true;
+$('#progressBox').hidden = false;
+const ignored = new Set();
+const total = up.rows.length;
+let done = 0;
+try {
+for (let i = 0; i < total; i += 200) {
+const batch = up.rows.slice(i, i + 200);
+await insertWithRetry(batch, ignored);
+done += batch.length;
+$('#progressBar').style.width = `${Math.round((done / total) * 100)}%`;
+$('#progressText').textContent = `Enviando ${done} de ${total} registros…`;
+}
+let msg = `Importação concluída: ${done} registros inseridos.`;
+if (ignored.size) msg += ` Colunas ignoradas: ${[...ignored].join(', ')}.`;
+toast(msg, 'success');
+state.upload = null;
+await loadData();
+setTab('upload');
+} catch (e) {
+toast(`Erro na importação: ${friendlyError(e)}`, 'error');
+btn.disabled = false;
+}
+}
+/* ---------- ABA DASHBOARD ---------- */
+function viewDashboard() {
+if (!state.lanc.length) {
+return `<div class="card"><div class="empty">
+<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+<h3>Nenhum dado para exibir</h3>
+<p>Importe um relatório na aba Upload para ver os resultados mês a mês.</p>
+<button class="btn" data-action="go-upload">Ir para Upload</button>
+</div></div>`;
+}
+const L = state.lanc;
+const totPag = sumBy(L, () => true);
+const totNf = sumBy(L, (r) => r.fisco === 'NF');
+const totRs = sumBy(L, (r) => r.fisco === 'RS');
+const branco = sumBy(L, (r) => !r.fisco);
+const saldo = totPag - totNf - totRs;
+const months = monthlyStats(state.refMode);
+const maxVal = Math.max(1, ...months.flatMap((m) => [m.pag, m.nf, m.rs]));
+const refLabel = { pagamento: 'Pagamento', lancamento: 'Lançamento', vencimento: 'Vencimento' }[state.refMode];
+const bars = months.map((m) => {
+const h = (v) => Math.max(2, Math.round((v / maxVal) * 170));
+const tip = (lbl, v) => `${lbl}: ${fmtMoneyRaw(v)}`;
+return `<div class="bar-group">
+<div class="bars">
+<div class="bar p" style="height:${m.pag ? h(m.pag) : 0}px" title="${esc(tip('PAGAMENTOS ' + monthLabel(m.key), m.pag))}"></div>
+<div class="bar n" style="height:${m.nf ? h(m.nf) : 0}px" title="${esc(tip('NF ' + monthLabel(m.key), m.nf))}"></div>
+<div class="bar r" style="height:${m.rs ? h(m.rs) : 0}px" title="${esc(tip('RS ' + monthLabel(m.key), m.rs))}"></div>
+</div>
+<span class="bar-label">${monthLabel(m.key)}</span>
+</div>`;
+}).join('');
+const rows = months.map((m) => `<tr>
+<td>${monthLabel(m.key)}</td><td class="num">${m.count}</td>
+<td class="num">${fmtMoney(m.pag)}</td><td class="num">${fmtMoney(m.nf)}</td><td class="num">${fmtMoney(m.rs)}</td></tr>`).join('');
+const tot = months.reduce((a, m) => ({ count: a.count + m.count, pag: a.pag + m.pag, nf: a.nf + m.nf, rs: a.rs + m.rs }), { count: 0, pag: 0, nf: 0, rs: 0 });
+return `
+<div class="card" style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px">
+<div class="field" style="min-width:240px">
+<label for="refMode">Mês de referência</label>
+<select class="input" id="refMode">
+<option value="pagamento" ${state.refMode === 'pagamento' ? 'selected' : ''}>Pagamento</option>
+<option value="lancamento" ${state.refMode === 'lancamento' ? 'selected' : ''}>Lançamento</option>
+<option value="vencimento" ${state.refMode === 'vencimento' ? 'selected' : ''}>Vencimento</option>
+</select>
+<span class="helper">Agrupa os lançamentos pelo mês da data escolhida.</span>
+</div>
+<div class="chip-row">
+<span class="badge eyebrow">${L.length} lançamentos</span>
+<span class="badge ok">Base: ${refLabel}</span>
+</div>
+</div>
+<div class="grid-kpi">
+<div class="kpi"><div class="kpi-label">Total PAGAMENTOS</div><div class="kpi-value">${fmtMoneyRaw(totPag)}</div><div class="kpi-cap">Soma de todos os valores</div></div>
+<div class="kpi"><div class="kpi-label">Total NF</div><div class="kpi-value">${fmtMoneyRaw(totNf)}</div><div class="kpi-cap">Lançamentos com fisco NF</div></div>
+<div class="kpi"><div class="kpi-label">Total RS</div><div class="kpi-value">${fmtMoneyRaw(totRs)}</div><div class="kpi-cap">Lançamentos com fisco RS</div></div>
+<div class="kpi"><div class="kpi-label">Em branco</div><div class="kpi-value">${fmtMoneyRaw(branco)}</div><div class="kpi-cap">Sem classificação fiscal</div></div>
+<div class="kpi"><div class="kpi-label">Saldo</div><div class="kpi-value ${saldo >= 0 ? 'pos' : 'neg'}">${fmtMoneyRaw(saldo)}</div><div class="kpi-cap">PAGAMENTOS − NF − RS</div></div>
+</div>
+<div class="card">
+<div class="card-head"><div>
+<p class="card-title">Evolução mensal</p>
+<p class="card-sub">Barras por mês: PAGAMENTOS, NF e RS. Passe o mouse para ver o valor.</p>
+</div></div>
+<div class="chart-legend">
+<span><i class="sw" style="background:var(--accent)"></i>PAGAMENTOS</span>
+<span><i class="sw" style="background:var(--amber)"></i>NF</span>
+<span><i class="sw" style="background:var(--blue)"></i>RS</span>
+</div>
+<div class="bar-chart" role="img" aria-label="Gráfico de barras mensal">${bars}</div>
+</div>
+<div class="card">
+<div class="card-head"><div>
+<p class="card-title">Resultados mês a mês</p>
+<p class="card-sub">Ordem cronológica crescente. Valores em reais.</p>
+</div>
+<button class="btn sec" data-action="print"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>Imprimir / PDF</button>
+</div>
+<div class="table-wrap"><table class="dt">
+<thead><tr><th>Mês</th><th class="num">Lançamentos</th><th class="num">PAGAMENTOS</th><th class="num">NF</th><th class="num">RS</th></tr></thead>
+<tbody>${rows}</tbody>
+<tfoot><tr><td>Total</td><td class="num">${tot.count}</td><td class="num">${fmtMoney(tot.pag)}</td><td class="num">${fmtMoney(tot.nf)}</td><td class="num">${fmtMoney(tot.rs)}</td></tr></tfoot>
+</table></div>
+</div>`;
+}
+/* ---------- ABA CONTROLE ---------- */
+function filterClients(all) {
+const q = normText(state.ctrlSearch);
+const digits = onlyDigits(state.ctrlSearch);
+const looksCpf = digits.length >= 3 && /^[\d.\-\s]+$/.test(state.ctrlSearch.trim());
+return all.filter((c) => {
+if (q && !(normText(c.nome).includes(q) || (looksCpf && c.cpfDigits.includes(digits)) || (digits && c.cpfDigits.includes(digits)))) return false;
+if (state.ctrlNf && !(c.nf > 0)) return false;
+if (state.ctrlRs && !(c.rs > 0)) return false;
+return true;
+});
+}
+function isCtrlFilterActive() {
+return !!(normText(state.ctrlSearch) || state.ctrlNf || state.ctrlRs);
+}
+function viewControle() {
+const all = clientStats();
+const list = filterClients(all);
+// Ordena do maior saldo para o menor
+list.sort((a, b) => b.saldo - a.saldo);
+const active = isCtrlFilterActive();
+const tot = list.reduce((a, c) => ({ pag: a.pag + c.pag, nf: a.nf + c.nf, rs: a.rs + c.rs, saldo: a.saldo + c.saldo }), { pag: 0, nf: 0, rs: 0, saldo: 0 });
+const L = state.lanc;
+const totPagAll = L.reduce((a, r) => a + r.valor, 0);
+const nfRows = L.filter((r) => r.fisco === 'NF');
+const rsRows = L.filter((r) => r.fisco === 'RS');
+const totNfAll = nfRows.reduce((a, r) => a + r.valor, 0);
+const totRsAll = rsRows.reduce((a, r) => a + r.valor, 0);
+const saldoAll = totPagAll - totNfAll - totRsAll;
+const kpis = `
+<div class="ctrl-head">
+<div><h2>Controle</h2><p>Cadastro de clientes e situação financeira</p></div>
+<button type="button" class="ctrl-new" id="ctrlNewBtn" aria-expanded="${cadastroOpen ? 'true' : 'false'}">+ Cadastrar cliente</button>
+</div>
+<div class="ctrl-kpis">
+<div class="ctrl-kpi"><div class="lbl">Total de clientes</div><div class="val">${all.length}</div></div>
+<div class="ctrl-kpi"><div class="lbl">Total pago</div><div class="val">${fmtMoneyRaw(totPagAll)}</div><div class="aux">${L.length} lançamentos</div></div>
+<div class="ctrl-kpi"><div class="lbl">Total em notas</div><div class="val">${fmtMoneyRaw(totNfAll)}</div><div class="aux">${nfRows.length} notas</div></div>
+<div class="ctrl-kpi"><div class="lbl">Total em recibos</div><div class="val teal">${fmtMoneyRaw(totRsAll)}</div><div class="aux">${rsRows.length} recibos</div></div>
+<div class="ctrl-kpi"><div class="lbl">Saldo geral</div><div class="val ${saldoAll >= 0 ? 'teal' : 'red'}">${fmtMoneyRaw(saldoAll)}</div></div>
+</div>
+<div class="ctrl-source">Fonte: banco · pagamentos ${fmtMoneyRaw(totPagAll)} · ${L.length} linhas</div>
+`;
+const cadastroPanel = `
+<div class="ctrl-cadastro ${cadastroOpen ? 'open' : ''}" id="ctrlCadastro">
+<div class="card">
+<div class="card-head"><div>
+<span class="badge eyebrow">Cadastro</span>
+<p class="card-title" style="margin-top:8px">Cadastrar cliente</p>
+<p class="card-sub">Clientes são vinculados aos lançamentos pelo CPF somente com dígitos.</p>
+</div></div>
+<form id="clientForm" class="row-inputs" novalidate>
+<div class="field"><label for="cNome">Nome</label><input class="input" id="cNome" autocomplete="off" placeholder="Ex.: Maria Oliveira" required><span class="helper">Obrigatório.</span></div>
+<div class="field"><label for="cCpf">CPF</label><input class="input" id="cCpf" inputmode="numeric" placeholder="000.000.000-00" maxlength="14"><span class="helper">11 dígitos.</span></div>
+<div class="field"><label for="cDep">CPF do dependente</label><input class="input" id="cDep" inputmode="numeric" placeholder="Opcional" maxlength="14"><span class="helper">Deixe em branco se não houver.</span></div>
+<div class="ctrl-cadastro-actions" style="width:100%"><button class="btn" type="submit" id="clientSubmit">Cadastrar cliente</button><button type="button" class="ctrl-close" id="ctrlCloseCadastro">Fechar</button></div>
+</form>
+</div>
+</div>`;
+const body = list.map((c) => `<tr>
+<td><div style="font-weight:600">${esc(c.nome)}</div><div class="small">${c.count} lançamento(s)</div></td>
+<td class="mono">${esc(c.cpf)}</td>
+<td class="mono">${esc(c.cpfDep || '—')}</td>
+<td class="num">${fmtMoney(c.pag)}</td>
+<td class="num">${fmtMoney(c.nf)}</td>
+<td class="num">${fmtMoney(c.rs)}</td>
+<td class="num ${c.saldo > 0 ? 'pos' : c.saldo < 0 ? 'neg' : ''}" style="font-weight:700">${fmtMoney(c.saldo)}</td>
+<td><button class="btn icon danger" data-del-client="${esc(c.id ?? '')}" data-cpf="${esc(c.cpfDigits)}" data-nome="${esc(c.nome)}" aria-label="Excluir ${esc(c.nome)}" ${c.id == null ? 'disabled title="Tabela sem id"' : ''}>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg></button></td>
+</tr>`).join('');
+return `${kpis}${cadastroPanel}
+<div class="card">
+<div class="card-head"><div>
+<p class="card-title">Controle fiscal de clientes</p>
+<p class="card-sub">Totais por CPF do cliente cruzados com controle_fiscal.</p>
+</div>
+<span class="badge eyebrow">${all.length} cliente(s)</span></div>
+<div class="ctrl-filter" id="ctrlFilter">
+<div class="ctrl-search">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+<input id="ctrlSearch" type="text" placeholder="Buscar por nome ou CPF" aria-label="Buscar por nome ou CPF" value="${esc(state.ctrlSearch)}" autocomplete="off">
+</div>
+<div class="ctrl-row2">
+<div class="ctrl-checks">
+<label><input type="checkbox" id="ctrlNf" ${state.ctrlNf ? 'checked' : ''}> Notas fiscais &gt; 0</label>
+<label><input type="checkbox" id="ctrlRs" ${state.ctrlRs ? 'checked' : ''}> Recibos saúde &gt; 0</label>
+</div>
+<div class="ctrl-btns">
+<button type="button" class="ctrl-apply" id="ctrlApply">Aplicar filtro</button>
+<button type="button" class="ctrl-clear" id="ctrlClear">Limpar</button>
+</div>
+</div>
+<div class="ctrl-status" id="ctrlStatus" aria-live="polite">
+<span>${list.length} de ${all.length} clientes</span>
+${active ? '<span class="ctrl-badge">Filtro ativo</span>' : ''}
+</div>
+</div>
+${all.length === 0
+? `<div class="empty"><h3>Nenhum cliente cadastrado</h3><p>Use o formulário acima para cadastrar o primeiro cliente.</p></div>`
+: list.length === 0
+? `<div class="ctrl-empty"><b>Nenhum cliente encontrado</b><p>Ajuste a busca ou limpe os filtros</p><button type="button" class="ctrl-clear" id="ctrlClearEmpty">Limpar</button></div>`
+: `<div class="table-wrap"><table class="dt">
+<thead><tr><th>Nome</th><th>CPF</th><th>CPF Dependente</th><th class="num">PAGAMENTOS</th><th class="num">NF</th><th class="num">RS</th><th class="num">SALDO</th><th><span class="sr-only" style="position:absolute;left:-9999px">Ações</span></th></tr></thead>
+<tbody>${body}</tbody>
+<tfoot><tr><td>Total</td><td></td><td></td><td class="num">${fmtMoney(tot.pag)}</td><td class="num">${fmtMoney(tot.nf)}</td><td class="num">${fmtMoney(tot.rs)}</td><td class="num">${fmtMoney(tot.saldo)}</td><td></td></tr></tfoot>
+</table></div>`}
+</div>`;
+}
+/* ---------- ABA PAGAMENTOS ---------- */
+function formaKey(r) { return normText(r.forma_pagamento).replace(/\s+/g, ' ').trim(); }
+function formaLabelMap() {
+const map = new Map();
+for (const r of state.lanc) {
+const raw = r.forma_pagamento == null ? '' : String(r.forma_pagamento).trim();
+if (!raw) continue;
+const k = normText(raw).replace(/\s+/g, ' ');
+if (!map.has(k)) map.set(k, raw);
+}
+return [...map.entries()].sort((a, b) => a[1].localeCompare(b[1], 'pt-BR'));
+}
+function hasBlankForma() { return state.lanc.some((r) => !String(r.forma_pagamento ?? '').trim()); }
+function formaOptions(selected) {
+const sel = selected || 'todas';
+let html = `<option value="todas" ${sel === 'todas' ? 'selected' : ''}>Todas</option>`;
+for (const [k, label] of formaLabelMap()) {
+html += `<option value="${esc(k)}" ${sel === k ? 'selected' : ''}>${esc(label)}</option>`;
+}
+if (hasBlankForma()) html += `<option value="__blank__" ${sel === '__blank__' ? 'selected' : ''}>Em branco</option>`;
+return html;
+}
+function activeFiltersText() {
+const f = state.pag;
+const parts = [];
+if (f.forma && f.forma !== 'todas') {
+const label = f.forma === '__blank__' ? 'Em branco' : (formaLabelMap().find(([k]) => k === f.forma)?.[1] || f.forma);
+parts.push(`forma de pagamento: ${label}`);
+}
+if (f.fisco && f.fisco !== 'todos') parts.push(`fisco: ${f.fisco === 'branco' ? 'Em branco' : f.fisco}`);
+if (f.nome) parts.push(`nome: "${f.nome}"`);
+if (f.cpf) parts.push(`CPF: ${f.cpf}`);
+if (f.dataDe) parts.push(`pagamento de: ${fmtDate(parseDate(f.dataDe))}`);
+if (f.dataAte) parts.push(`pagamento até: ${fmtDate(parseDate(f.dataAte))}`);
+return parts.length ? parts.join(' · ') : 'nenhum';
+}
+function filteredPag() {
+const f = state.pag;
+const nomeQ = normText(f.nome);
+const cpfQ = onlyDigits(f.cpf);
+let rows = state.lanc.filter((r) => {
+if (f.fisco === 'NF' && r.fisco !== 'NF') return false;
+if (f.fisco === 'RS' && r.fisco !== 'RS') return false;
+if (f.fisco === 'branco' && r.fisco) return false;
+if (f.forma && f.forma !== 'todas') {
+if (f.forma === '__blank__') { if (String(r.forma_pagamento ?? '').trim()) return false; }
+else if (formaKey(r) !== f.forma) return false;
+}
+if (nomeQ && !(normText(r.paciente).includes(nomeQ) || normText(r.nome_responsavel).includes(nomeQ))) return false;
+if (cpfQ && !(r.cpfPac || '').includes(cpfQ)) return false;
+const de = parseDate(f.dataDe);
+const ate = parseDate(f.dataAte);
+if (de || ate) {
+if (!r.dtPag) return false;
+const dia = new Date(r.dtPag.getFullYear(), r.dtPag.getMonth(), r.dtPag.getDate()).getTime();
+if (de && dia < new Date(de.getFullYear(), de.getMonth(), de.getDate()).getTime()) return false;
+if (ate && dia > new Date(ate.getFullYear(), ate.getMonth(), ate.getDate()).getTime()) return false;
+}
+return true;
+});
+const k = f.sortKey, dir = f.sortDir === 'asc' ? 1 : -1;
+rows.sort((a, b) => {
+let va, vb;
+if (k === 'pagamento') { va = a.dtPag?.getTime() ?? 0; vb = b.dtPag?.getTime() ?? 0; }
+else if (k === 'valor') { va = a.valor; vb = b.valor; }
+else { va = normText(a.paciente); vb = normText(b.paciente); }
+return va < vb ? -dir : va > vb ? dir : 0;
+});
+return rows;
+}
+function viewPagamentos() {
+const f = state.pag;
+const rows = filteredPag();
+const pages = Math.max(1, Math.ceil(rows.length / PAGE_SIZE));
+if (f.page > pages) f.page = pages;
+const slice = rows.slice((f.page - 1) * PAGE_SIZE, f.page * PAGE_SIZE);
+const sum = rows.reduce((a, r) => a + r.valor, 0);
+const hasId = state.lanc.length === 0 || state.lanc.some((r) => r.id != null);
+const arrow = (key) => f.sortKey === key ? `<span class="sort-arrow" aria-hidden="true">${f.sortDir === 'asc' ? '▲' : '▼'}</span>` : '';
+const sortAttr = (key, label, cls = '') => `<th class="sortable ${cls}" tabindex="0" role="button" data-sort="${key}" aria-sort="${f.sortKey === key ? (f.sortDir === 'asc' ? 'ascending' : 'descending') : 'none'}">${label}${arrow(key)}</th>`;
+const body = slice.map((r) => `<tr>
+<td>${fmtDate(r.dtPag)}</td>
+<td>${esc(r.paciente || '—')}</td>
+<td class="mono">${esc(r.cpf_paciente || '—')}</td>
+<td>${esc(r.forma_pagamento || '—')}</td>
+<td class="num">${fmtMoney(r.valor)}</td>
+<td>
+<select class="sel-inline" data-fisco-id="${esc(r.id ?? '')}" aria-label="Fisco do lançamento de ${esc(r.paciente || '')}" ${r.id == null || !hasId ? 'disabled' : ''}>
+<option value="" ${!r.fisco ? 'selected' : ''}>—</option>
+<option value="NF" ${r.fisco === 'NF' ? 'selected' : ''}>NF</option>
+<option value="RS" ${r.fisco === 'RS' ? 'selected' : ''}>RS</option>
+</select>
+</td>
+<td>${r.status ? `<span class="badge neutral">${esc(r.status)}</span>` : '—'}</td>
+</tr>`).join('');
+const warn = !hasId ? `<div class="warn-box">Os registros não possuem campo <b>id</b>. Para editar o fisco, adicione uma coluna id à tabela controle_fiscal.</div>` : '';
+return `
+<div class="card">
+<div class="card-head"><div>
+<p class="card-title">Filtros de lançamentos</p>
+<p class="card-sub">Os filtros são aplicados ao clicar em Pesquisar ou ao pressionar Enter.</p>
+</div></div>
+<div class="filters" id="filterForm">
+<div class="field"><label for="fFisco">Fisco</label>
+<select class="input" id="fFisco">
+<option value="todos" ${f.fisco === 'todos' ? 'selected' : ''}>Todos</option>
+<option value="NF" ${f.fisco === 'NF' ? 'selected' : ''}>NF</option>
+<option value="RS" ${f.fisco === 'RS' ? 'selected' : ''}>RS</option>
+<option value="branco" ${f.fisco === 'branco' ? 'selected' : ''}>Em branco</option>
+</select></div>
+<div class="field"><label for="fForma">Forma de pagamento</label>
+<select class="input" id="fForma">${formaOptions(f.forma)}</select></div>
+<div class="field"><label for="fNome">Pesquisar por nome</label><input class="input" id="fNome" value="${esc(f.nome)}" placeholder="Paciente ou responsável" autocomplete="off"><span class="helper">Busca parcial, sem acento.</span></div>
+<div class="field"><label for="fCpf">Pesquisar por CPF</label><input class="input" id="fCpf" value="${esc(f.cpf)}" placeholder="000.000.000-00" inputmode="numeric" autocomplete="off"><span class="helper">Com ou sem pontuação.</span></div>
+<div class="field"><label for="fDataDe">Pagamento de</label><input class="input" type="date" id="fDataDe" value="${esc(f.dataDe)}"><span class="helper">Data inicial.</span></div>
+<div class="field"><label for="fDataAte">Pagamento até</label><input class="input" type="date" id="fDataAte" value="${esc(f.dataAte)}"><span class="helper">Data final.</span></div>
+<div class="row-inputs" style="gap:8px;display:flex"><button class="btn" id="btnSearch">Pesquisar</button><button class="btn sec" id="btnClearFilters">Limpar filtros</button></div>
+</div>
+</div>
+<div class="card">
+<div class="card-head"><div>
+<p class="card-title">Lançamentos fiscais</p>
+<p class="card-sub">Clique em Pagamento, Paciente ou Valor para ordenar. Altere o fisco diretamente na linha.</p>
+</div>
+<div class="chip-row"><span class="badge eyebrow">${rows.length} registro(s)</span></div></div>
+<p class="filter-meta small"><span>${rows.length} de ${state.lanc.length} lançamentos</span></p>
+${warn}
+${state.lanc.length === 0
+? `<div class="empty"><h3>Nenhum lançamento encontrado</h3><p>Ajuste os filtros ou importe um relatório na aba Upload.</p><button class="btn" data-action="go-upload">Ir para Upload</button></div>`
+: rows.length === 0
+? `<div class="empty"><h3>Nenhum lançamento encontrado</h3><p class="empty-sub">Filtros ativos: ${esc(activeFiltersText())}</p><button class="btn sec" id="emptyClear">Limpar filtros</button></div>`
+: `<div class="table-wrap"><table class="dt">
+<thead><tr>${sortAttr('pagamento', 'Pagamento')}${sortAttr('paciente', 'Paciente')}<th>CPF do paciente</th><th>Forma Pagamento</th>${sortAttr('valor', 'Valor', 'num')}<th>Fisco</th><th>Status</th></tr></thead>
+<tbody>${body}</tbody>
+<tfoot><tr><td colspan="4">Soma filtrada · ${rows.length} registro(s)</td><td class="num">${fmtMoney(sum)}</td><td colspan="2"></td></tr></tfoot>
+</table></div>
+<div class="pager">
+<span class="small">Página ${f.page} de ${pages}</span>
+<div class="pager-btns">
+<button class="btn sec" data-page="prev" ${f.page <= 1 ? 'disabled' : ''}>Anterior</button>
+<button class="btn sec" data-page="next" ${f.page >= pages ? 'disabled' : ''}>Próxima</button>
+</div></div>`}
+</div>`;
+}
+/* ============================================================
+   Eventos
+   ============================================================ */
+function bindView() {
+const c = $('#content');
+// Upload
+const dz = $('#dropzone', c);
+if (dz) {
+const input = $('#fileInput', c);
+dz.addEventListener('click', () => input.click());
+dz.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); input.click(); } });
+['dragenter', 'dragover'].forEach((ev) => dz.addEventListener(ev, (e) => { e.preventDefault(); dz.classList.add('over'); }));
+['dragleave', 'drop'].forEach((ev) => dz.addEventListener(ev, (e) => { e.preventDefault(); dz.classList.remove('over'); }));
+dz.addEventListener('drop', (e) => { const f = e.dataTransfer.files[0]; if (f) handleFile(f); });
+input.addEventListener('change', (e) => { const f = e.target.files[0]; if (f) handleFile(f); e.target.value = ''; });
+}
+const imp = $('#importBtn', c); if (imp) imp.addEventListener('click', importUpload);
+const cancelU = $('#cancelUploadBtn', c); if (cancelU) cancelU.addEventListener('click', () => { state.upload = null; render(); toast('Seleção limpa.'); });
+// Dashboard
+const rm = $('#refMode', c); if (rm) rm.addEventListener('change', (e) => { state.refMode = e.target.value; render(); toast('Mês de referência atualizado'); });
+const printBtn = c.querySelector('[data-action="print"]'); if (printBtn) printBtn.addEventListener('click', () => window.print());
+// Controle
+const newBtn = $('#ctrlNewBtn', c);
+if (newBtn) {
+newBtn.addEventListener('click', () => {
+cadastroOpen = !cadastroOpen;
+render();
+if (cadastroOpen) {
+const panel = $('#ctrlCadastro');
+panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+setTimeout(() => { const n = $('#cNome'); if (n) n.focus(); }, 300);
+}
+});
+const closeBtn = $('#ctrlCloseCadastro', c);
+if (closeBtn) closeBtn.addEventListener('click', () => { cadastroOpen = false; render(); });
+}
+const cf = $('#clientForm', c);
+if (cf) {
+const cCpf = $('#cCpf', c), cDep = $('#cDep', c);
+cCpf.addEventListener('input', () => { cCpf.value = maskCpf(cCpf.value); });
+cDep.addEventListener('input', () => { cDep.value = maskCpf(cDep.value); });
+cf.addEventListener('submit', (e) => { e.preventDefault(); saveClient(); });
+const search = $('#ctrlSearch', c);
+const applyCtrl = () => {
+state.ctrlSearch = $('#ctrlSearch').value;
+state.ctrlNf = $('#ctrlNf').checked;
+state.ctrlRs = $('#ctrlRs').checked;
+state.pag.page = 1;
+render();
+};
+search.addEventListener('input', () => {
+const pos = search.selectionStart;
+state.ctrlSearch = search.value;
+state.pag.page = 1;
+render();
+const s2 = $('#ctrlSearch'); s2.focus(); s2.setSelectionRange(pos, pos);
+});
+$('#ctrlApply', c).addEventListener('click', applyCtrl);
+$('#ctrlClear', c).addEventListener('click', clearCtrl);
+const ce = $('#ctrlClearEmpty', c); if (ce) ce.addEventListener('click', clearCtrl);
+const panel = $('#ctrlFilter', c);
+panel.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); applyCtrl(); } });
+}
+function clearCtrl() {
+state.ctrlSearch = '';
+state.ctrlNf = false;
+state.ctrlRs = false;
+render();
+toast('Filtros limpos', 'info');
+}
+c.querySelectorAll('[data-del-client]').forEach((b) => b.addEventListener('click', () => deleteClient(b.dataset.delClient, b.dataset.nome)));
+// Pagamentos
+const fForm = $('#filterForm', c);
+if (fForm) {
+const readFilters = () => {
+state.pag.fisco = $('#fFisco').value;
+state.pag.forma = $('#fForma').value;
+state.pag.nome = $('#fNome').value;
+state.pag.cpf = $('#fCpf').value;
+state.pag.dataDe = $('#fDataDe').value;
+state.pag.dataAte = $('#fDataAte').value;
+state.pag.page = 1;
+};
+const applyFilters = () => { readFilters(); render(); };
+$('#btnSearch').addEventListener('click', () => { applyFilters(); toast('Filtros aplicados'); });
+['#fNome', '#fCpf', '#fFisco', '#fForma', '#fDataDe', '#fDataAte'].forEach((s) => $(s).addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); applyFilters(); } }));
+$('#fForma').addEventListener('change', applyFilters);
+$('#fFisco').addEventListener('change', applyFilters);
+$('#fDataDe').addEventListener('change', applyFilters);
+$('#fDataAte').addEventListener('change', applyFilters);
+const clearAll = () => {
+state.pag.fisco = 'todos'; state.pag.forma = 'todas'; state.pag.nome = ''; state.pag.cpf = ''; state.pag.dataDe = ''; state.pag.dataAte = ''; state.pag.page = 1;
+render(); toast('Filtros limpos', 'info');
+};
+$('#btnClearFilters').addEventListener('click', clearAll);
+const emptyClear = $('#emptyClear', c); if (emptyClear) emptyClear.addEventListener('click', clearAll);
+}
+c.querySelectorAll('[data-sort]').forEach((th) => {
+const act = () => {
+const key = th.dataset.sort;
+if (state.pag.sortKey === key) state.pag.sortDir = state.pag.sortDir === 'asc' ? 'desc' : 'asc';
+else { state.pag.sortKey = key; state.pag.sortDir = 'desc'; }
+render();
+};
+th.addEventListener('click', act);
+th.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); act(); } });
+});
+c.querySelectorAll('[data-page]').forEach((b) => b.addEventListener('click', () => {
+state.pag.page += b.dataset.page === 'next' ? 1 : -1;
+render();
+}));
+c.querySelectorAll('[data-fisco-id]').forEach((sel) => sel.addEventListener('change', () => updateFisco(sel)));
+// Ações genéricas
+c.querySelectorAll('[data-action="open-config"]').forEach((b) => b.addEventListener('click', openConfig));
+c.querySelectorAll('[data-action="go-upload"]').forEach((b) => b.addEventListener('click', () => setTab('upload')));
+}
+async function updateFisco(sel) {
+const id = sel.dataset.fiscoId;
+const val = sel.value || null;
+const row = state.lanc.find((r) => String(r.id) === String(id));
+if (!row) return;
+const prev = row.fisco;
+sel.disabled = true;
+try {
+await restFetch(`controle_fiscal?id=eq.${encodeURIComponent(id)}`, { method: 'PATCH', headers: { Prefer: 'return=minimal' }, body: JSON.stringify({ fisco: val }) });
+row.fisco = normFisco(val);
+toast(`Fisco atualizado para ${val || '—'}`, 'success');
+} catch (e) {
+row.fisco = prev;
+sel.value = prev || '';
+toast(`Erro ao atualizar: ${friendlyError(e)}`, 'error');
+} finally {
+sel.disabled = false;
+render();
+}
+}
+async function saveClient() {
+const nome = $('#cNome').value.trim();
+const cpf = onlyDigits($('#cCpf').value);
+const dep = onlyDigits($('#cDep').value);
+if (!nome) { toast('Informe o nome do cliente.', 'error'); $('#cNome').focus(); return; }
+if (cpf.length !== 11) { toast('O CPF deve ter 11 dígitos.', 'error'); $('#cCpf').focus(); return; }
+if (!cfg.ok) { toast('Configure a conexão antes de cadastrar.', 'error'); return; }
+const btn = $('#clientSubmit');
+btn.disabled = true;
+const ignored = new Set();
+let payload = { nome, cpf: maskCpf(cpf), cpf_dependente: dep ? maskCpf(dep) : null };
+try {
+for (let attempt = 0; attempt < 7; attempt++) {
+try {
+await restFetch('controle_fiscal_cliente', { method: 'POST', headers: { Prefer: 'return=minimal' }, body: JSON.stringify(payload) });
+break;
+} catch (e) {
+const m = (e.body || '').match(/Could not find the '([^']+)' column/i);
+if (m && attempt < 6) { const col = m[1]; ignored.add(col); delete payload[col]; continue; }
+throw e;
+}
+}
+let msg = 'Cliente cadastrado com sucesso.';
+if (ignored.size) msg += ` Colunas ignoradas: ${[...ignored].join(', ')}.`;
+toast(msg, 'success');
+await loadData();
+} catch (e) {
+toast(`Erro ao cadastrar: ${friendlyError(e)}`, 'error');
+} finally {
+btn.disabled = false;
+}
+}
+async function deleteClient(id, nome) {
+if (!confirm(`Excluir o cliente "${nome}"? Esta ação não pode ser desfeita.`)) return;
+try {
+await restFetch(`controle_fiscal_cliente?id=eq.${encodeURIComponent(id)}`, { method: 'DELETE', headers: { Prefer: 'return=minimal' } });
+toast('Cliente excluído.', 'success');
+await loadData();
+} catch (e) {
+toast(`Erro ao excluir: ${friendlyError(e)}`, 'error');
+}
+}
+/* ============================================================
+   Modal de configuração
+   ============================================================ */
+function openConfig() {
+$('#cfgUrl').value = localStorage.getItem('cf_url') || '';
+$('#cfgKey').value = localStorage.getItem('cf_key') || '';
+$('#cfgKey').type = 'password';
+$('#toggleKey').textContent = 'Mostrar';
+$('#connResults').innerHTML = '';
+$('#cfgModal').classList.add('open');
+$('#cfgUrl').focus();
+}
+function closeConfig() { $('#cfgModal').classList.remove('open'); }
+async function testConnection() {
+const url = $('#cfgUrl').value.trim().replace(/\/+$/, '');
+const key = $('#cfgKey').value.trim();
+const box = $('#connResults');
+if (!url || !key) { box.innerHTML = '<div>Preencha a URL e a chave anon antes de testar.</div>'; return; }
+box.innerHTML = '<div><span class="spinner"></span> Testando…</div>';
+const tables = ['controle_fiscal', 'controle_fiscal_cliente'];
+const results = [];
+for (const t of tables) {
+try {
+const res = await fetch(`${url}/rest/v1/${t}?select=*&limit=1`, { headers: { apikey: key, Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' } });
+if (!res.ok) {
+const text = await res.text();
+let msg;
+if (res.status === 401 || res.status === 403) msg = 'Chave anon inválida ou bloqueada por RLS';
+else if (res.status === 404 || /not found|does not exist|relation/i.test(text)) msg = 'Tabela não encontrada';
+else msg = `Erro HTTP ${res.status}`;
+results.push(`<div><b>${t}</b>: <span class="neg">${msg}</span></div>`);
+} else {
+const data = await res.json();
+const cols = data[0] ? Object.keys(data[0]).length : 0;
+results.push(`<div><b>${t}</b>: <span class="pos">OK</span> · ${cols} coluna(s) retornada(s)${data[0] ? '' : ' (tabela vazia)'}</div>`);
+}
+} catch (e) {
+results.push(`<div><b>${t}</b>: <span class="neg">Não foi possível conectar (verifique a URL)</span></div>`);
+}
+}
+box.innerHTML = results.join('');
+}
+function saveConfig() {
+const url = $('#cfgUrl').value.trim().replace(/\/+$/, '');
+const key = $('#cfgKey').value.trim();
+if (!url || !key) { toast('Informe a URL e a chave anon.', 'error'); return; }
+localStorage.setItem('cf_url', url);
+localStorage.setItem('cf_key', key);
+closeConfig();
+toast('Configuração salva.', 'success');
+refreshAll();
+}
+function clearConfig() {
+localStorage.removeItem('cf_url');
+localStorage.removeItem('cf_key');
+$('#cfgUrl').value = '';
+$('#cfgKey').value = '';
+$('#connResults').innerHTML = '';
+state.lanc = []; state.clientes = []; state.loaded = false;
+setConn(false);
+toast('Configuração removida deste navegador.', 'info');
+render();
+}
+async function refreshAll() {
+if (!cfg.ok) { setConn(false); render(); return; }
+await loadData();
+}
+/* ============================================================
+   Inicialização
+   ============================================================ */
+document.addEventListener('DOMContentLoaded', () => {
+document.querySelectorAll('.nav-item').forEach((b) => b.addEventListener('click', () => setTab(b.dataset.tab)));
+$('#openConfigBtn').addEventListener('click', openConfig);
+$('#closeCfgBtn').addEventListener('click', closeConfig);
+$('#saveCfgBtn').addEventListener('click', saveConfig);
+$('#clearCfgBtn').addEventListener('click', clearConfig);
+$('#testBtn').addEventListener('click', testConnection);
+$('#toggleKey').addEventListener('click', () => {
+const inp = $('#cfgKey');
+const show = inp.type === 'password';
+inp.type = show ? 'text' : 'password';
+$('#toggleKey').textContent = show ? 'Ocultar' : 'Mostrar';
+});
+$('#cfgModal').addEventListener('click', (e) => { if (e.target.id === 'cfgModal') closeConfig(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeConfig(); });
+$('#refreshBtn').addEventListener('click', async () => {
+if (!cfg.ok) { toast('Configure a conexão primeiro.', 'info'); openConfig(); return; }
+await loadData();
+toast('Dados atualizados.', 'success');
+});
+setConn(false);
+setTab('upload');
+if (cfg.ok) loadData();
+});
+</script>
+</body></html>
