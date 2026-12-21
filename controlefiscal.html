@@ -2,10 +2,10 @@
 <html lang="pt-BR" data-theme="light"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Controle Fiscal — Painel de Pagamentos</title>
-<link rel="stylesheet" href="./Controle Fiscal — Painel de Pagamentos_files/css2">
-<link rel="stylesheet" href="./Controle Fiscal — Painel de Pagamentos_files/shell.css">
-<script src="./Controle Fiscal — Painel de Pagamentos_files/shell.js.download"></script>
-<script src="./Controle Fiscal — Painel de Pagamentos_files/xlsx.mini.min.js.download"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
+<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
 <style>
 :root {
 --accent: #4F46E5;
@@ -173,7 +173,7 @@ table.dt tbody tr:hover { background: #fafbff; }
 .ctrl-row2 { flex-direction: column; align-items: stretch; }
 .ctrl-checks { flex-direction: column; align-items: flex-start; }
 .ctrl-btns { width: 100%; }
-.ctrl-btns button { flex: 1; width: 100%; min-height: 44px; }
+.ctrl-btns button { flex: 1; min-height: 44px; }
 .filters { flex-direction: column; align-items: stretch; }
 .filters .field { min-width: 0; width: 100%; }
 .filters .field .input, .filters select.input { height: 44px; }
@@ -396,6 +396,39 @@ t.setAttribute('role', 'status');
 t.textContent = msg;
 wrap.appendChild(t);
 setTimeout(() => t.remove(), 4000);
+}
+/* ============================================================
+   Carregamento do SheetJS (fallback em runtime)
+   ============================================================ */
+const XLSX_SOURCES = [
+'https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js',
+'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js',
+'https://unpkg.com/xlsx@0.18.5/dist/xlsx.full.min.js'
+];
+let xlsxPromise = null;
+function loadScript(src) {
+return new Promise((resolve, reject) => {
+const s = document.createElement('script');
+s.src = src;
+s.onload = () => resolve();
+s.onerror = () => reject(new Error(`Falha ao carregar ${src}`));
+document.head.appendChild(s);
+});
+}
+function ensureXLSX() {
+if (typeof XLSX !== 'undefined') return Promise.resolve();
+if (xlsxPromise) return xlsxPromise;
+xlsxPromise = (async () => {
+for (const src of XLSX_SOURCES) {
+try {
+await loadScript(src);
+if (typeof XLSX !== 'undefined') return;
+} catch (e) { /* tenta a próxima origem */ }
+}
+xlsxPromise = null;
+throw new Error('biblioteca indisponível');
+})();
+return xlsxPromise;
 }
 /* ============================================================
    Configuração e cliente REST
@@ -719,7 +752,9 @@ let matrix;
 if (ext === 'csv') {
 matrix = parseCSV(await file.text());
 } else {
-if (typeof XLSX === 'undefined') {
+try {
+await ensureXLSX();
+} catch (_) {
 toast('Biblioteca de leitura de planilhas não carregou. Verifique a conexão e tente novamente.', 'error');
 return;
 }
