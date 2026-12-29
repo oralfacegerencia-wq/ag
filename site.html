@@ -1,0 +1,2534 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Oralface Excellence — Site Institucional</title>
+  <meta name="description" content="Oralface Excellence em Paulo Afonso - BA. Odontologia de alto padrão, implantes dentários, prótese protocolo e reabilitação oral de alta complexidade desde 2013.">
+  <!-- Preload das Imagens Críticas do Hero -->
+  <link rel="preload" as="image" href="./Oralface Excellence — Site Institucional_files/frente 11.png">
+  <link rel="preload" as="image" href="./Oralface Excellence — Site Institucional_files/face_1.png">
+  <!-- Google Fonts: Cormorant Garamond & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com/">
+  <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+  <link rel="stylesheet" href="./Oralface Excellence — Site Institucional_files/css2">
+  <!-- Basecoat CSS & System Shell -->
+  <link rel="stylesheet" href="./Oralface Excellence — Site Institucional_files/basecoat.cdn.min.css">
+  <style>
+/* Skip artifact shell — fixed styles served beside every artifact.
+   Complements basecoat; artifacts override --accent for their own identity. */
+:root {
+  color-scheme: light dark;
+  --accent: #2563eb;
+  --accent-contrast: #ffffff;
+  --accent-text: color-mix(in srgb, var(--accent) 72%, #000);
+  --bg: #f8f9fb;
+  --surface: #ffffff;
+  --text: #14171f;
+  --text-muted: #5b6472;
+  --border: rgba(20, 23, 31, 0.10);
+  --radius: 10px;
+  --shadow: 0 1px 3px rgba(20, 23, 31, 0.08);
+  --space: 16px;
+}
+/* Theme resolution. Without data-theme the viewer's system preference decides,
+   as it always did. With it, the artifact's own choice wins in BOTH directions:
+   a page that hardcodes one palette must not be handed the opposite set of
+   tokens by the machine it happens to be opened on. The dark values appear
+   twice because a media query cannot be folded into a selector list.
+   The attribute sits inside :where() so these blocks keep the specificity of a
+   bare :root — the page's own <style> is linked after this file and must go on
+   overriding any token it wants, exactly as it could before. */
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    --accent-text: color-mix(in srgb, var(--accent) 78%, #fff);
+    --bg: #101318;
+    --surface: #181c23;
+    --text: #eef1f6;
+    --text-muted: #9aa4b2;
+    --border: rgba(238, 241, 246, 0.12);
+    --shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+  }
+}
+:root:where([data-theme="dark"]) {
+  color-scheme: dark;
+  --accent-text: color-mix(in srgb, var(--accent) 78%, #fff);
+  --bg: #101318;
+  --surface: #181c23;
+  --text: #eef1f6;
+  --text-muted: #9aa4b2;
+  --border: rgba(238, 241, 246, 0.12);
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+}
+:root:where([data-theme="light"]) { color-scheme: light; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; display: block; }
+.shell-container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+.shell-section { padding: calc(var(--space) * 2) 0; }
+.shell-grid { display: grid; gap: var(--space); grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.shell-toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: var(--space); }
+.shell-footer { padding: 24px 0 40px; color: var(--text-muted); font-size: 13px; }
+.shell-hero { padding: calc(var(--space) * 3) 0 calc(var(--space) * 2); }
+.shell-hero h1 { font-size: clamp(26px, 4vw, 40px); line-height: 1.15; margin: 0 0 10px; text-wrap: balance; }
+.shell-hero p { color: var(--text-muted); max-width: 60ch; margin: 0; }
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: var(--space);
+}
+.kpi { display: flex; flex-direction: column; gap: 4px; }
+.kpi .kpi-value { font-size: 28px; font-weight: 650; line-height: 1.1; }
+.kpi .kpi-label { font-size: 13px; color: var(--text-muted); }
+.kpi .kpi-delta { font-size: 12.5px; font-weight: 600; }
+.kpi .kpi-delta.up { color: #0a8f3c; }
+.kpi .kpi-delta.down { color: #cf3131; }
+table.shell-table { border-collapse: collapse; width: 100%; font-size: 14px; }
+table.shell-table th {
+  text-align: left;
+  font-size: 11.5px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+table.shell-table th, table.shell-table td { padding: 9px 12px 9px 0; border-bottom: 1px solid var(--border); }
+table.shell-table td.num, table.shell-table th.num { text-align: right; font-variant-numeric: tabular-nums; }
+table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 6%, transparent); }
+.chart-box { width: 100%; min-height: 220px; }
+.chart-box svg { width: 100%; height: auto; display: block; }
+.muted { color: var(--text-muted); }
+.accent { color: var(--accent-text); }
+.shell-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  color: var(--accent-text);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .shell-fade { animation: shell-fade 400ms ease both; }
+  @keyframes shell-fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+}
+</style>
+  <style>
+    :root {
+      --bg: #F7F5F0;
+      --bg-alt: #F0ECE1;
+      --surface: #FFFFFF;
+      --navy: #172733;
+      --petrol: #223845;
+      --champagne: #C8A66A;
+      --champagne-light: #E8D8B8;
+      --champagne-dark: #A68449;
+      --text: #172733;
+      --text-muted: #566874;
+      --border: rgba(34, 56, 69, 0.12);
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --accent: #C8A66A;
+      --accent-text: #8E6C2E;
+      --accent-contrast: #FFFFFF;
+      --radius: 8px;
+      --transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+    }
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      font-size: 16px;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4, .font-serif {
+      font-family: var(--font-serif);
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      line-height: 1.15;
+    }
+    p {
+      color: var(--text-muted);
+    }
+    a {
+      color: inherit;
+      text-decoration: none;
+      transition: var(--transition);
+    }
+    /* Utilitários & Layout */
+    .container-custom {
+      width: 100%;
+      max-width: 1240px;
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: 24px;
+      padding-right: 24px;
+    }
+    .section-padding {
+      padding: 108px 0;
+    }
+    .eyebrow {
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      font-weight: 600;
+      color: var(--champagne-dark);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .eyebrow::before {
+      content: '';
+      display: inline-block;
+      width: 24px;
+      height: 1px;
+      background: var(--champagne);
+    }
+    .eyebrow-dark {
+      color: var(--champagne);
+    }
+    .heading-lg {
+      font-size: clamp(2.4rem, 4.5vw, 3.8rem);
+      color: var(--navy);
+      margin-bottom: 24px;
+      font-weight: 500;
+    }
+    .heading-md {
+      font-size: clamp(2rem, 3.2vw, 2.75rem);
+      margin-bottom: 20px;
+    }
+    /* Botões elegantes */
+    .btn-luxury {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 28px;
+      border-radius: 4px;
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: var(--transition);
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .btn-gold {
+      background-color: var(--champagne);
+      color: #FFFFFF;
+      border-color: var(--champagne);
+      box-shadow: 0 4px 18px rgba(200, 166, 106, 0.25);
+    }
+    .btn-gold:hover {
+      background-color: var(--champagne-dark);
+      border-color: var(--champagne-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 22px rgba(200, 166, 106, 0.35);
+      color: #FFFFFF;
+    }
+    .btn-outline-gold {
+      background: transparent;
+      border: 1px solid var(--champagne);
+      color: var(--champagne-dark);
+    }
+    .btn-outline-gold:hover {
+      background: var(--champagne);
+      color: #FFFFFF;
+      transform: translateY(-2px);
+    }
+    .btn-outline-white {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #FFFFFF;
+    }
+    .btn-outline-white:hover {
+      border-color: #FFFFFF;
+      background: rgba(255, 255, 255, 0.1);
+      transform: translateY(-2px);
+    }
+    .btn-navy {
+      background: var(--navy);
+      color: #FFFFFF;
+    }
+    .btn-navy:hover {
+      background: var(--petrol);
+      transform: translateY(-2px);
+      color: #FFFFFF;
+    }
+    /* Header Fixo */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding: 22px 0;
+      transition: background-color 0.4s ease, padding 0.3s ease, box-shadow 0.3s ease, backdrop-filter 0.3s ease;
+      background: rgba(247, 245, 240, 0.82);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(23, 39, 51, 0.05);
+    }
+    .site-header.scrolled {
+      padding: 14px 0;
+      background: rgba(247, 245, 240, 0.94);
+      box-shadow: 0 4px 20px rgba(23, 39, 51, 0.06);
+      border-bottom: 1px solid rgba(23, 39, 51, 0.08);
+    }
+    .header-nav {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      min-height: 56px;
+    }
+    .header-logo-link {
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      display: inline-flex;
+      align-items: center;
+      z-index: 2;
+    }
+    .header-logo-img {
+      height: 56px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+    .header-logo-link:hover .header-logo-img {
+      transform: scale(1.02);
+    }
+    .header-cta {
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+    .header-mobile-group {
+      display: none;
+      align-items: center;
+      gap: 12px;
+      margin-left: auto;
+    }
+    .btn-header-whats {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 15px;
+      background: #172733;
+      color: #FFFFFF;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      border: 1px solid rgba(200, 166, 106, 0.4);
+      transition: var(--transition);
+      text-decoration: none;
+    }
+    .btn-header-whats:hover {
+      background: #223845;
+      color: #FFFFFF;
+    }
+    .btn-header-whats svg {
+      width: 15px;
+      height: 15px;
+      fill: #25D366;
+    }
+    .logo-brand {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.05;
+    }
+    .logo-title {
+      font-family: var(--font-serif);
+      font-size: 1.7rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--navy);
+    }
+    .logo-sub {
+      font-family: var(--font-sans);
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--champagne-dark);
+      margin-top: -2px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--navy);
+      letter-spacing: 0.04em;
+      position: relative;
+      padding: 6px 0;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--champagne);
+      transition: width 0.3s ease;
+    }
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+      width: 100%;
+    }
+    .mobile-toggle {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 8px;
+      flex-direction: column;
+      gap: 5px;
+      z-index: 1001;
+    }
+    .mobile-toggle span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background-color: var(--navy);
+      transition: var(--transition);
+    }
+    .mobile-toggle.is-open span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+    .mobile-toggle.is-open span:nth-child(2) {
+      opacity: 0;
+    }
+    .mobile-toggle.is-open span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+    .mobile-drawer {
+      position: fixed;
+      top: 0;
+      right: -100%;
+      width: 85%;
+      max-width: 360px;
+      height: 100vh;
+      background: #FFFFFF;
+      box-shadow: -10px 0 40px rgba(0, 0, 0, 0.15);
+      z-index: 1000;
+      padding: 100px 32px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: right 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .mobile-drawer.is-open {
+      right: 0;
+    }
+    .mobile-menu-links {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      list-style: none;
+    }
+    .mobile-menu-links a {
+      font-family: var(--font-serif);
+      font-size: 1.4rem;
+      color: var(--navy);
+      display: inline-block;
+    }
+    .drawer-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(23, 39, 51, 0.4);
+      backdrop-filter: blur(4px);
+      z-index: 999;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    .drawer-overlay.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    /* Placeholders Elegantes */
+    .img-placeholder {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 240px;
+      background: linear-gradient(135deg, #1C2E3C 0%, #223845 50%, #2A4454 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      overflow: hidden;
+      border-radius: var(--radius);
+      box-shadow: inset 0 0 40px rgba(0,0,0,0.15);
+    }
+    .img-placeholder::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-image: radial-gradient(rgba(200, 166, 106, 0.12) 1px, transparent 1px);
+      background-size: 20px 20px;
+      opacity: 0.6;
+    }
+    .img-placeholder-tag {
+      position: relative;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(200, 166, 106, 0.3);
+      border-radius: 40px;
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      color: var(--champagne-light);
+      text-transform: uppercase;
+      font-weight: 500;
+      backdrop-filter: blur(4px);
+    }
+    .img-placeholder-title {
+      position: relative;
+      z-index: 2;
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      color: #FFFFFF;
+      margin-top: 10px;
+      font-weight: 400;
+    }
+    .img-real {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      border-radius: var(--radius);
+    }
+    /* HERO SECTION (SPLIT-SCREEN) */
+    .hero-section {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      min-height: 620px;
+      display: flex;
+      padding: 0;
+      margin: 0;
+      overflow: hidden;
+      background: #172733;
+    }
+    .hero-split-media {
+      width: 50%;
+      height: 100%;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-split-media::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(180deg, rgba(23, 39, 51, 0.06) 0%, rgba(23, 39, 51, 0.04) 100%);
+      pointer-events: none;
+    }
+    .hero-facade-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      image-rendering: auto;
+      display: block;
+    }
+    .hero-split-content {
+      width: 50%;
+      height: 100%;
+      position: relative;
+      background: linear-gradient(135deg, #172733 0%, #1e3340 50%, #223845 100%);
+      color: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 100px 48px 60px;
+      text-align: center;
+    }
+    .hero-content-inner {
+      max-width: 560px;
+      width: 100%;
+      margin: auto 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .hero-logo {
+      display: block;
+      margin: 0 auto 20px;
+      max-height: 110px;
+      width: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.35)) drop-shadow(0 0 24px rgba(200, 166, 106, 0.22));
+      transition: transform 0.4s ease;
+    }
+    .hero-logo:hover {
+      transform: scale(1.02);
+    }
+    .hero-title {
+      font-size: clamp(2rem, 3.1vw, 3.2rem);
+      line-height: 1.14;
+      color: #FFFFFF;
+      margin-bottom: 16px;
+      font-weight: 500;
+    }
+    .hero-subtitle {
+      font-size: clamp(0.95rem, 1.15vw, 1.12rem);
+      color: rgba(255, 255, 255, 0.85);
+      line-height: 1.65;
+      margin-bottom: 32px;
+      font-weight: 300;
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: center;
+    }
+    /* Botão Champagne Destaque com Texto Escuro */
+    .btn-hero-champagne {
+      background-color: var(--champagne);
+      color: #172733;
+      border-color: var(--champagne);
+      font-weight: 700;
+      box-shadow: 0 4px 18px rgba(200, 166, 106, 0.28);
+    }
+    .btn-hero-champagne:hover {
+      background-color: #D6B77D;
+      border-color: #D6B77D;
+      color: #101c25;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 22px rgba(200, 166, 106, 0.38);
+    }
+    /* Botão WhatsApp Hero */
+    .btn-hero-whats {
+      background: rgba(37, 211, 102, 0.12);
+      border: 1px solid rgba(37, 211, 102, 0.45);
+      color: #FFFFFF;
+    }
+    .btn-hero-whats:hover {
+      background: rgba(37, 211, 102, 0.24);
+      border-color: #25D366;
+      color: #FFFFFF;
+      transform: translateY(-2px);
+    }
+    .btn-hero-whats svg {
+      width: 17px;
+      height: 17px;
+      fill: #25D366;
+      flex-shrink: 0;
+    }
+    .hero-scroll-indicator {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      color: rgba(255, 255, 255, 0.65);
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      font-weight: 500;
+      transition: opacity 0.3s;
+      text-decoration: none;
+    }
+    .hero-scroll-indicator:hover {
+      opacity: 1;
+      color: #FFFFFF;
+    }
+    .scroll-arrow {
+      width: 12px;
+      height: 12px;
+      border-right: 2px solid var(--champagne);
+      border-bottom: 2px solid var(--champagne);
+      transform: rotate(45deg);
+      animation: bounce 2s infinite;
+    }
+    /* FAIXA DE SELOS / DIFERENCIAIS */
+    .diferenciais-strip {
+      background-color: #172733;
+      border-top: 1px solid rgba(200, 166, 106, 0.3);
+      border-bottom: 1px solid rgba(200, 166, 106, 0.3);
+      padding: 42px 0;
+      position: relative;
+      z-index: 10;
+    }
+    .diferenciais-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      align-items: center;
+      text-align: center;
+    }
+    .diferencial-col {
+      padding: 0 24px;
+      position: relative;
+    }
+    .diferencial-col:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      right: 0;
+      top: 15%;
+      height: 70%;
+      width: 1px;
+      background-color: rgba(200, 166, 106, 0.4);
+    }
+    .diferencial-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.75rem, 2.6vw, 2.3rem);
+      color: #C8A66A;
+      font-weight: 500;
+      line-height: 1.15;
+      margin-bottom: 6px;
+    }
+    .diferencial-sub {
+      font-family: var(--font-sans);
+      font-size: 0.74rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #E8D8B8;
+      font-weight: 600;
+      margin: 0;
+    }
+    @keyframes bounce {
+      0%, 20%, 50%, 80%, 100% { transform: translateY(0) rotate(45deg); }
+      40% { transform: translateY(6px) rotate(45deg); }
+      60% { transform: translateY(3px) rotate(45deg); }
+    }
+    /* A CLÍNICA */
+    .clinica-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 70px;
+      align-items: center;
+    }
+    .clinica-description {
+      font-size: 1.05rem;
+      line-height: 1.8;
+      color: var(--text-muted);
+      margin-bottom: 36px;
+    }
+    .badges-container {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .stamp-badge {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 14px 20px;
+      background: #FFFFFF;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 12px rgba(23, 39, 51, 0.03);
+    }
+    .stamp-badge-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(200, 166, 106, 0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--champagne-dark);
+      flex-shrink: 0;
+    }
+    .stamp-badge-text strong {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      color: var(--navy);
+      line-height: 1.2;
+    }
+    .stamp-badge-text small {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .clinica-media-box {
+      position: relative;
+      height: 480px;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(23, 39, 51, 0.1);
+    }
+    .clinica-media-box iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+    .clinica-media-box.is-video {
+      height: auto;
+      aspect-ratio: 16 / 9;
+      min-height: 0;
+    }
+    /* TRATAMENTOS */
+    .treatments-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      margin-top: 48px;
+    }
+    .treatment-card {
+      background: #FFFFFF;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      transition: var(--transition);
+      box-shadow: 0 6px 20px rgba(23, 39, 51, 0.03);
+    }
+    .treatment-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 36px rgba(23, 39, 51, 0.09);
+      border-color: rgba(200, 166, 106, 0.4);
+    }
+    .treatment-card-media {
+      height: 190px;
+      border-radius: 6px;
+      overflow: hidden;
+      margin-bottom: 22px;
+    }
+    .treatment-card-title {
+      font-size: 1.45rem;
+      color: var(--navy);
+      margin-bottom: 12px;
+    }
+    .treatment-card-desc {
+      font-size: 0.92rem;
+      line-height: 1.6;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+      flex-grow: 1;
+    }
+    .treatment-card-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--champagne-dark);
+      padding-top: 14px;
+      border-top: 1px solid rgba(34, 56, 69, 0.08);
+    }
+    .treatment-card-link svg {
+      transition: transform 0.25s ease;
+    }
+    .treatment-card-link:hover {
+      color: var(--navy);
+    }
+    .treatment-card-link:hover svg {
+      transform: translateX(4px);
+    }
+    /* DESTAQUE BLOCK */
+    .destaque-section {
+      background: linear-gradient(135deg, #172733 0%, #1a2c3a 50%, #223845 100%);
+      color: #FFFFFF;
+      position: relative;
+      overflow: hidden;
+    }
+    .destaque-section::before {
+      content: '';
+      position: absolute;
+      top: -150px;
+      right: -100px;
+      width: 500px;
+      height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(200, 166, 106, 0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .destaque-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 60px;
+      align-items: center;
+    }
+    .destaque-content h2 {
+      color: #FFFFFF;
+      font-size: clamp(2.2rem, 3.8vw, 3.2rem);
+      margin-bottom: 20px;
+    }
+    .destaque-content p {
+      color: rgba(255, 255, 255, 0.82);
+      font-size: 1.1rem;
+      line-height: 1.75;
+      margin-bottom: 36px;
+    }
+    .destaque-media {
+      height: 420px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(200, 166, 106, 0.25);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    }
+    /* DEPOIMENTOS */
+    .depoimentos-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      margin-top: 48px;
+    }
+    .video-card {
+      background: #FFFFFF;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 8px 24px rgba(23, 39, 51, 0.04);
+      display: flex;
+      flex-direction: column;
+    }
+    .video-wrapper {
+      position: relative;
+      width: 100%;
+      padding-top: 56.25%; /* 16:9 Aspect Ratio */
+      background: #172733;
+    }
+    .video-wrapper iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+    .video-placeholder-inner {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      text-align: center;
+      background: linear-gradient(135deg, #1C2E3C 0%, #243B4A 100%);
+    }
+    .video-play-btn {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: rgba(200, 166, 106, 0.2);
+      border: 1px solid var(--champagne);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--champagne-light);
+      margin-bottom: 12px;
+    }
+    .video-placeholder-title {
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--champagne-light);
+      font-weight: 500;
+    }
+    .video-card-body {
+      padding: 20px;
+    }
+    .video-card-body h4 {
+      font-size: 1.2rem;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+    .video-card-body p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+    /* ESPECIALISTAS */
+    .especialistas-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 26px;
+      margin-top: 48px;
+    }
+    .specialist-card {
+      background: #FFFFFF;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      transition: var(--transition);
+      box-shadow: 0 4px 16px rgba(23, 39, 51, 0.03);
+    }
+    .specialist-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 36px rgba(23, 39, 51, 0.08);
+      border-color: rgba(200, 166, 106, 0.35);
+    }
+    /* Card Destaque: Bartolomeu Albuquerque */
+    .specialist-card.featured-card {
+      grid-column: span 3;
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      background: linear-gradient(to right, #FFFFFF, #FAF8F5);
+      border: 1px solid rgba(200, 166, 106, 0.4);
+      position: relative;
+    }
+    .featured-badge-tag {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: var(--navy);
+      color: var(--champagne);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 30px;
+    }
+    .specialist-photo-box {
+      height: 320px;
+      overflow: hidden;
+      background: #172733;
+      position: relative;
+    }
+    .specialist-photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+      transition: transform 0.45s ease;
+    }
+    .specialist-card:hover .specialist-photo-box img {
+      transform: scale(1.03);
+    }
+    .featured-card .specialist-photo-box {
+      height: 100%;
+      min-height: 360px;
+    }
+    .specialist-info {
+      padding: 24px;
+    }
+    .featured-card .specialist-info {
+      padding: 44px 38px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .specialist-name {
+      font-size: 1.55rem;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+    .featured-card .specialist-name {
+      font-size: 2.1rem;
+      margin-bottom: 8px;
+    }
+    .specialist-cro {
+      font-size: 0.76rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--champagne-dark);
+      font-weight: 600;
+      margin-bottom: 8px;
+      display: block;
+    }
+    .specialist-specialties {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--navy);
+      letter-spacing: 0.02em;
+      margin-bottom: 12px;
+    }
+    .specialist-bio {
+      font-size: 0.9rem;
+      line-height: 1.65;
+      color: var(--text-muted);
+    }
+    /* ESTRUTURA */
+    .estrutura-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      margin-top: 48px;
+    }
+    .estrutura-item {
+      background: #FFFFFF;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      box-shadow: 0 4px 16px rgba(23, 39, 51, 0.03);
+    }
+    .estrutura-media {
+      height: 250px;
+    }
+    .estrutura-details {
+      padding: 24px;
+    }
+    .estrutura-details h3 {
+      font-size: 1.35rem;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+    .estrutura-details p {
+      font-size: 0.92rem;
+      line-height: 1.6;
+    }
+    /* CTA SECTION */
+    .cta-banner {
+      background: linear-gradient(135deg, #172733 0%, #1e3240 100%);
+      border-radius: 12px;
+      padding: 70px 48px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(200, 166, 106, 0.25);
+    }
+    .cta-banner::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 70%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--champagne), transparent);
+    }
+    .cta-banner h2 {
+      font-size: clamp(2.3rem, 4.2vw, 3.4rem);
+      color: #FFFFFF;
+      margin-bottom: 18px;
+    }
+    .cta-banner p {
+      color: rgba(255, 255, 255, 0.82);
+      font-size: 1.1rem;
+      max-width: 600px;
+      margin: 0 auto 36px;
+    }
+    /* CONTATO */
+    .contato-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 60px;
+    }
+    .contato-info-box {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+    .info-card-item {
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+    }
+    .info-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 8px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--champagne-dark);
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+    }
+    .info-texts h4 {
+      font-size: 1.1rem;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+    .info-texts p, .info-texts a {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+    .info-texts a:hover {
+      color: var(--champagne-dark);
+    }
+    .social-links-row {
+      display: flex;
+      gap: 14px;
+      margin-top: 10px;
+    }
+    .social-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--navy);
+    }
+    .social-btn:hover {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-color: var(--navy);
+    }
+    /* Formulário */
+    .contato-form-card {
+      background: #FFFFFF;
+      padding: 40px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      box-shadow: 0 12px 32px rgba(23, 39, 51, 0.05);
+    }
+    .form-group {
+      margin-bottom: 20px;
+    }
+    .form-label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+    .form-control {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 4px;
+      border: 1px solid rgba(34, 56, 69, 0.18);
+      background: #FDFDFD;
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      color: var(--navy);
+      transition: var(--transition);
+    }
+    .form-control:focus {
+      outline: none;
+      border-color: var(--champagne);
+      background: #FFFFFF;
+      box-shadow: 0 0 0 3px rgba(200, 166, 106, 0.15);
+    }
+    select.form-control {
+      cursor: pointer;
+    }
+    .form-feedback {
+      display: none;
+      margin-top: 18px;
+      padding: 14px 18px;
+      border-radius: 6px;
+      background: #EDF7EE;
+      color: #1E5624;
+      border: 1px solid #BFE3C5;
+      font-size: 0.92rem;
+      text-align: center;
+      font-weight: 500;
+    }
+    /* FOOTER */
+    .site-footer {
+      background-color: var(--navy);
+      color: #FFFFFF;
+      padding: 80px 0 36px;
+      position: relative;
+    }
+    .site-footer::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(200, 166, 106, 0.4), transparent);
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 60px;
+    }
+    .footer-brand .logo-title {
+      color: #FFFFFF;
+    }
+    .footer-brand .logo-sub {
+      color: var(--champagne);
+    }
+    .footer-brand p {
+      color: rgba(255, 255, 255, 0.65);
+      font-size: 0.9rem;
+      line-height: 1.7;
+      margin-top: 16px;
+      max-width: 300px;
+    }
+    .footer-col h5 {
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--champagne);
+      margin-bottom: 22px;
+    }
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .footer-col a, .footer-col span {
+      font-size: 0.88rem;
+      color: rgba(255, 255, 255, 0.72);
+      transition: color 0.25s ease;
+    }
+    .footer-col a:hover {
+      color: #FFFFFF;
+      padding-left: 3px;
+    }
+    .footer-bottom {
+      padding-top: 30px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      font-size: 0.82rem;
+      color: rgba(255, 255, 255, 0.5);
+    }
+    .footer-bottom a {
+      color: rgba(255, 255, 255, 0.6);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .footer-bottom a:hover {
+      color: #FFFFFF;
+    }
+    /* WHATSAPP FLOAT BUTTON */
+    .whatsapp-floating {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      z-index: 990;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #172733;
+      color: #FFFFFF;
+      padding: 12px 20px;
+      border-radius: 40px;
+      box-shadow: 0 8px 24px rgba(23, 39, 51, 0.35);
+      border: 1px solid rgba(200, 166, 106, 0.4);
+      transition: var(--transition);
+      cursor: pointer;
+    }
+    .whatsapp-floating:hover {
+      transform: translateY(-4px) scale(1.02);
+      box-shadow: 0 12px 30px rgba(23, 39, 51, 0.45);
+      background: #223845;
+      color: #FFFFFF;
+    }
+    .whatsapp-floating svg {
+      width: 22px;
+      height: 22px;
+      fill: #25D366;
+    }
+    .whatsapp-floating span {
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+    /* Scroll Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    /* Responsividade */
+    @media (max-width: 1024px) {
+      .treatments-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .destaque-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+      .destaque-media {
+        height: 340px;
+      }
+      .especialistas-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .specialist-card.featured-card {
+        grid-column: span 2;
+        grid-template-columns: 300px 1fr;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 36px;
+      }
+    }
+    @media (max-width: 920px) {
+      .nav-links, .header-cta {
+        display: none !important;
+      }
+      .header-nav {
+        justify-content: space-between;
+      }
+      .header-logo-link {
+        position: static;
+        transform: none;
+      }
+      .header-mobile-group {
+        display: flex;
+      }
+      .mobile-toggle {
+        display: flex;
+      }
+      .hero-section {
+        flex-direction: column;
+        height: auto;
+        min-height: auto;
+      }
+      .hero-split-media {
+        width: 100%;
+        height: 40vh;
+        min-height: 260px;
+      }
+      .hero-split-content {
+        width: 100%;
+        height: auto;
+        padding: 48px 24px 50px;
+      }
+      .hero-actions {
+        flex-direction: column;
+        width: 100%;
+        max-width: 320px;
+      }
+      .hero-actions .btn-luxury {
+        width: 100%;
+      }
+      .hero-scroll-indicator {
+        display: none;
+      }
+    }
+    @media (max-width: 768px) {
+      .header-logo-img {
+        height: 44px;
+      }
+      .logo-title {
+        font-size: 1.45rem;
+      }
+      .logo-sub {
+        font-size: 0.58rem;
+      }
+      .hero-logo {
+        max-height: 85px;
+        margin-bottom: 16px;
+      }
+      .diferenciais-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+      .diferencial-col {
+        padding: 0;
+      }
+      .diferencial-col:not(:last-child)::after {
+        display: none;
+      }
+      .diferencial-col:not(:last-child) {
+        border-bottom: 1px solid rgba(200, 166, 106, 0.25);
+        padding-bottom: 24px;
+      }
+      .section-padding {
+        padding: 70px 0;
+      }
+      .nav-links, .header-cta {
+        display: none !important;
+      }
+      .header-nav {
+        justify-content: flex-end;
+      }
+      .header-mobile-group {
+        display: flex;
+      }
+      .mobile-toggle {
+        display: flex;
+      }
+      .clinica-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+      .clinica-media-box {
+        height: 320px;
+      }
+      .clinica-media-box.is-video {
+        height: auto;
+      }
+      .treatments-grid {
+        grid-template-columns: 1fr;
+      }
+      .depoimentos-grid {
+        grid-template-columns: 1fr;
+      }
+      .especialistas-grid {
+        grid-template-columns: 1fr;
+      }
+      .specialist-card.featured-card {
+        grid-column: span 1;
+        grid-template-columns: 1fr;
+      }
+      .featured-card .specialist-photo-box {
+        height: 300px;
+      }
+      .featured-card .specialist-info {
+        padding: 30px 24px;
+      }
+      .estrutura-grid {
+        grid-template-columns: 1fr;
+      }
+      .contato-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+      .contato-form-card {
+        padding: 24px;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+      .whatsapp-floating span {
+        display: none;
+      }
+      .whatsapp-floating {
+        padding: 14px;
+        border-radius: 50%;
+        bottom: 20px;
+        right: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- HEADER FIXO -->
+  <header class="site-header" id="siteHeader">
+    <div class="container-custom header-nav">
+      <!-- Logo à Esquerda -->
+      <a href="#hero" class="header-logo-link" aria-label="Oralface Excellence Início">
+        <img src="./Oralface Excellence — Site Institucional_files/Logo horizontal.png" alt="Oralface Excellence" class="header-logo-img">
+      </a>
+      <!-- Desktop Nav Centralizado -->
+      <ul class="nav-links">
+        <li><a href="#clinica">A Clínica</a></li>
+        <li><a href="#tratamentos">Tratamentos</a></li>
+        <li><a href="#especialistas">Especialistas</a></li>
+        <li><a href="#depoimentos">Depoimentos</a></li>
+        <li><a href="#estrutura">Estrutura</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+      <!-- Desktop CTA à Direita -->
+      <div class="header-cta">
+        <a id="headerAgendarBtn" href="https://wa.me/557532811895?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20na%20Oralface%20Excellence." class="btn-luxury btn-gold" target="_blank" rel="noopener noreferrer">
+          Agendar avaliação
+        </a>
+      </div>
+      <!-- Mobile: Apenas Botão WhatsApp + Hambúrguer -->
+      <div class="header-mobile-group">
+        <a id="headerMobileWhatsBtn" href="https://wa.me/557532811895?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20na%20Oralface%20Excellence." class="btn-header-whats" target="_blank" rel="noopener noreferrer" aria-label="Agendar via WhatsApp">
+          <svg viewBox="0 0 24 24">
+            <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0012.04 2zm0 18.06c-1.49 0-2.94-.4-4.21-1.15l-.3-.18-3.12.82.83-3.04-.2-.32a8.03 8.03 0 01-1.23-4.28c0-4.48 3.65-8.13 8.23-8.13 2.2 0 4.26.86 5.82 2.42 1.56 1.56 2.41 3.63 2.41 5.84 0 4.48-3.65 8.12-8.23 8.12zm4.51-6.11c-.25-.12-1.47-.72-1.7-.8-.23-.08-.39-.12-.56.12-.17.25-.64.8-.79.97-.14.17-.29.19-.54.07-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.39-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43s-.56-1.34-.76-1.84c-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.24.9 2.44 1.03 2.61.12.17 1.77 2.7 4.29 3.79.6.26 1.07.41 1.44.53.6.19 1.15.16 1.59.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.15-1.18-.06-.11-.22-.18-.47-.3z"></path>
+          </svg>
+          <span>WhatsApp</span>
+        </a>
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Abrir menu de navegação" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <!-- Mobile Drawer & Overlay -->
+  <div class="drawer-overlay" id="drawerOverlay"></div>
+  <aside class="mobile-drawer" id="mobileDrawer" aria-label="Menu móvel">
+    <div>
+      <ul class="mobile-menu-links">
+        <li><a href="#clinica" class="mobile-link">A Clínica</a></li>
+        <li><a href="#tratamentos" class="mobile-link">Tratamentos</a></li>
+        <li><a href="#especialistas" class="mobile-link">Especialistas</a></li>
+        <li><a href="#depoimentos" class="mobile-link">Depoimentos</a></li>
+        <li><a href="#estrutura" class="mobile-link">Estrutura</a></li>
+        <li><a href="#contato" class="mobile-link">Contato</a></li>
+      </ul>
+    </div>
+    <div>
+      <a id="mobileAgendarBtn" href="https://wa.me/557532811895?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20na%20Oralface%20Excellence." class="btn-luxury btn-gold" style="width: 100%; text-align: center;" target="_blank" rel="noopener noreferrer">
+        Agendar avaliação
+      </a>
+      <p style="font-size: 0.75rem; text-align: center; margin-top: 16px; color: var(--text-muted);">
+        Paulo Afonso - Bahia
+      </p>
+    </div>
+  </aside>
+  <main>
+    <!-- HERO SPLIT-SCREEN -->
+    <section class="hero-section" id="hero">
+      <!-- Lado Esquerdo: Fachada da Clínica (~50%) -->
+      <div class="hero-split-media">
+        <img src="./Oralface Excellence — Site Institucional_files/frente 11.png" alt="Fachada da clínica Oralface Excellence" class="hero-facade-img" loading="lazy">
+      </div>
+      <!-- Lado Direito: Painel Azul Centralizado (~50%) -->
+      <div class="hero-split-content">
+        <div class="hero-content-inner reveal active">
+          <img src="./Oralface Excellence — Site Institucional_files/face_1.png" alt="Logotipo Oralface Excellence" class="hero-logo">
+          <h1 class="hero-title">Transformando vidas através de sorrisos.</h1>
+          <p class="hero-subtitle">
+            Odontologia de excelência, tecnologia e cuidado para transformar sua experiência com o sorriso.
+          </p>
+          <div class="hero-actions">
+            <a id="heroAgendarBtn" href="https://wa.me/557532811895?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20na%20Oralface%20Excellence." class="btn-luxury btn-hero-champagne" target="_blank" rel="noopener noreferrer">
+              Agendar avaliação
+            </a>
+            <a href="#clinica" class="btn-luxury btn-outline-white">
+              Conheça a Oralface
+            </a>
+          </div>
+        </div>
+        <a href="#clinica" class="hero-scroll-indicator" aria-label="Rolar para a seção clínica">
+          <span>Explorar</span>
+          <div class="scroll-arrow"></div>
+        </a>
+      </div>
+    </section>
+    <!-- FAIXA DE SELOS / DIFERENCIAIS -->
+    <section class="diferenciais-strip">
+      <div class="container-custom">
+        <div class="diferenciais-grid">
+          <div class="diferencial-col reveal active">
+            <h3 class="diferencial-title">Desde 2013</h3>
+            <p class="diferencial-sub">TRADIÇÃO &amp; RIGOR CLÍNICO</p>
+          </div>
+          <div class="diferencial-col reveal active">
+            <h3 class="diferencial-title">Paulo Afonso - BA</h3>
+            <p class="diferencial-sub">REFERÊNCIA REGIONAL EM CASOS COMPLEXOS</p>
+          </div>
+          <div class="diferencial-col reveal active">
+            <h3 class="diferencial-title">Alto Padrão</h3>
+            <p class="diferencial-sub">REABILITAÇÃO &amp; IMPLANTES</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- A CLÍNICA (#clinica) -->
+    <section class="section-padding" id="clinica" style="background-color: var(--surface);">
+      <div class="container-custom">
+        <div class="clinica-grid">
+          <div class="reveal active">
+            <div class="eyebrow">A CLÍNICA</div>
+            <h2 class="heading-lg">Excelência em cada detalhe.</h2>
+            <p class="clinica-description" style="margin-bottom: 0;">
+              Clínica odontológica de alto padrão em Paulo Afonso, especialista em casos complexos e reabilitação oral com implantes dentários. Desde 2013, unimos rigor técnico, tecnologia de ponta e um atendimento humanizado para proporcionar segurança, previsibilidade e resultados que devolvem a função e a alegria de sorrir.
+            </p>
+          </div>
+          <div class="reveal active">
+            <div class="clinica-media-box" id="clinicaImageContainer">
+              <div class="img-placeholder">
+                <span class="img-placeholder-tag">
+                  <svg width="12" height="12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                  Desde 2013 em Paulo Afonso
+                </span>
+                <h4 class="img-placeholder-title">Estrutura Integrada</h4>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- TRATAMENTOS (#tratamentos) -->
+    <section class="section-padding" id="tratamentos">
+      <div class="container-custom">
+        <div style="text-align: center; max-width: 680px; margin: 0 auto;" class="reveal active">
+          <div class="eyebrow" style="justify-content: center;">ÁREAS DE ATUAÇÃO</div>
+          <h2 class="heading-lg">Tratamentos Especializados</h2>
+          <p>
+            Soluções completas com planejamento digital e precisão microscópica para restabelecer conforto, mastigação e harmonia.
+          </p>
+        </div>
+        <div class="treatments-grid">
+          <!-- Card 1: Implantes Dentários -->
+          <article class="treatment-card reveal active">
+            <div class="treatment-card-media" id="tratamentoImgImplantes">
+              <div class="img-placeholder">
+                <span class="img-placeholder-tag">
+                  <svg width="12" height="12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                  Titânio &amp; Biocompatibilidade
+                </span>
+                <h4 class="img-placeholder-title">Implantes Dentários</h4>
+              </div>
+            </div>
+            <h3 class="treatment-card-title">Implantes Dentários</h3>
+            <p class="treatment-card-desc">
+              Recuperação biomecânica e estética de perdas dentárias com titânio e cerâmica de alta biocompatibilidade.
+            </p>
+            <a href="https://wa.me/557532811895?text=Ol%C3%A1%2C%20gostaria%20de%20saber%20mais%20sobre%20o%20tratamento%20de%20Implantes%20Dent%C3%A1rios%20na%20Oralface%20Excellence." class="treatment-card-link" data-tratamento="Implantes Dentários" target="_blank" rel="noopener noreferrer">
+              <span>Conhecer tratamento</span>
+              <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+            </a>
+          </article>
+          <!-- Card 2: Prótese Protocolo -->
+          <article class="treatment-card reveal active">
+            <div class="treatment-card-media" id="tratamentoImgProtocolo">
+              <div class="img-placeholder">
+                <span class="img-placeholder-tag">
+                  <svg width="12" height="12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                  Solução Fixa Definitiva
+                </span>
+                <h4 class="img-placeholder-title">Prótese Protocolo</h4>
+              </div>
+            </div>
+            <h3 class="treatment-card-title">Prótese Protocolo</h3>
+            <p class="treatment-card-desc">
+              Solução fixa definitiva sobre implantes para arcadas completas, com segurança mastigatória e suporte facial.
+            </p>
+            <a href="https://wa.me/557532811895?text=Ol%C3%A1%2C%20gostaria%20de%20saber%20mais%20sobre%20o%20tratamento%20de%20Pr%C3%B3tese%20Protocolo%20na%20Oralface%20Excellence." class="treatment-card-link" data-tratamento="Prótese Protocolo" target="_blank" rel="noopener noreferrer">
+              <span>Conhecer tratamento</span>
+              <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+            </a>
+          </article>
+          <!-- Card 3: Reabilitação Oral -->
+          <article class="treatment-card reveal active">
+            <div class="treatment-card-media" id="tratamentoImgReabilitacao">
+              <div class="img-placeholder">
+                <span class="img-placeholder-tag">
+                  <svg width="12" height="12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                  Planejamento Oclusal
+                </span>
+                <h4 class="img-placeholder-title">Reabilitação Oral</h4>
+              </div>
+            </div>
+            <h3 class="treatment-card-title">Reabilitação Oral</h3>
+            <p class="treatment-card-desc">
+              Planejamento multidisciplinar para reconstrução completa da oclusão e harmonia do sorriso.
+            </p>
+            <a href="https://wa.me/557532811895?text=Ol%C3%A1%2C%20gostaria%20de%20saber%20mais%20sobre%20o%20tratamento%20de%20Reabilita%C3%A7%C3%A3o%20Oral%20na%20Oralface%20Excellence." class="treatment-card-link" data-tratamento="Reabilitação Oral" target="_blank" rel="noopener noreferrer">
+              <span>Conhecer tratamento</span>
+              <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+            </a>
+          </article>
+          <!-- Card 4: Estética Dental -->
+          <article class="treatment-card reveal active">
+            <div class="treatment-card-media" id="tratamentoImgEstetica">
+              <div class="img-placeholder">
+                <span class="img-placeholder-tag">
+                  <svg width="12" height="12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                  Lentes &amp; Harmonia
+                </span>
+                <h4 class="img-placeholder-title">Estética Dental</h4>
+              </div>
+            </div>
+            <h3 class="treatment-card-title">Estética Dental</h3>
+            <p class="treatment-card-desc">
+              Refinamento de formas, proporções e tonalidades, valorizando a naturalidade de cada paciente.
+            </p>
+            <a href="https://wa.me/557532811895?text=Ol%C3%A1%2C%20gostaria%20de%20saber%20mais%20sobre%20o%20tratamento%20de%20Est%C3%A9tica%20Dental%20na%20Oralface%20Excellence." class="treatment-card-link" data-tratamento="Estética Dental" target="_blank" rel="noopener noreferrer">
+              <span>Conhecer tratamento</span>
+              <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+    <!-- DESTAQUE -->
+    <section class="section-padding destaque-section" id="destaque">
+      <div class="container-custom">
+        <div class="destaque-grid">
+          <div class="destaque-content reveal active">
+            <div class="eyebrow eyebrow-dark">FOCO CLÍNICO AVANÇADO</div>
+            <h2>Implantes e Reabilitação Oral de Alta Complexidade.</h2>
+            <p>
+              Cada caso é minuciosamente planejado com protocolos de alta previsibilidade, devolvendo conforto, função e autoestima. Aliamos diagnóstico por tomografia 3D, cirurgia guiada e materiais premium.
+            </p>
+            <a id="destaqueCtaBtn" href="https://wa.me/557532811895?text=Ol%C3%A1%2C%20gostaria%20de%20saber%20mais%20sobre%20Implantes%20e%20Reabilita%C3%A7%C3%A3o%20de%20Alta%20Complexidade%20na%20Oralface%20Excellence." class="btn-luxury btn-gold" target="_blank" rel="noopener noreferrer">
+              Quero saber mais
+            </a>
+          </div>
+          <div class="reveal active">
+            <div class="destaque-media" id="destaqueImageContainer">
+              <div class="img-placeholder">
+                <span class="img-placeholder-tag">
+                  <svg width="12" height="12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                  Cirurgia Guiada &amp; Reabilitação
+                </span>
+                <h4 class="img-placeholder-title">Alta Complexidade</h4>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- DEPOIMENTOS (#depoimentos) -->
+    <section class="section-padding" id="depoimentos">
+      <div class="container-custom">
+        <div style="text-align: center; max-width: 680px; margin: 0 auto;" class="reveal active">
+          <div class="eyebrow" style="justify-content: center;">EXPERIÊNCIA REAL</div>
+          <h2 class="heading-lg">Histórias que transformam sorrisos.</h2>
+          <p>
+            A transformação que nossos pacientes vivenciam em suas vidas, segurança pessoal e bem-estar diário.
+          </p>
+        </div>
+        <div class="depoimentos-grid" id="depoimentosContainer"></div>
+      </div>
+    </section>
+    <!-- ESPECIALISTAS (#especialistas) -->
+    <section class="section-padding" id="especialistas" style="background-color: var(--surface);">
+      <div class="container-custom">
+        <div style="text-align: center; max-width: 720px; margin: 0 auto;" class="reveal active">
+          <div class="eyebrow" style="justify-content: center;">CORPO CLÍNICO</div>
+          <h2 class="heading-lg">Especialistas Oralface</h2>
+          <p>
+            Profissionais dedicados ao aprimoramento contínuo e à condução ética de cada plano de tratamento.
+          </p>
+        </div>
+        <div class="especialistas-grid">
+          <!-- 1. Destaque: Dr. Bartolomeu Albuquerque -->
+          <article class="specialist-card featured-card reveal active">
+            <div class="featured-badge-tag">Responsável Técnico</div>
+            <div class="specialist-photo-box" id="specialistImg1"><img src="./Oralface Excellence — Site Institucional_files/OralFace  (6) (1).jpg" alt="Dr. Bartolomeu Albuquerque" class="img-real" loading="lazy"></div>
+            <div class="specialist-info">
+              <h3 class="specialist-name">Dr. Bartolomeu Albuquerque</h3>
+              <span class="specialist-cro">CRO-BA 10.372</span>
+              <div class="specialist-specialties">Cirurgia Bucomaxilofacial | Implantodontia</div>
+              <p class="specialist-bio">
+                Especialista em Cirurgia Bucomaxilofacial e Implantodontia, com atuação direcionada à resolução de casos complexos. À frente de tratamentos de alta complexidade envolvendo implantes e reabilitações com próteses protocolo, alia experiência clínica, planejamento e precisão para proporcionar resultados funcionais e estéticos.
+              </p>
+            </div>
+          </article>
+          <!-- 2. Dra. Kathleen Lira -->
+          <article class="specialist-card reveal active">
+            <div class="specialist-photo-box" id="specialistImg2"><img src="./Oralface Excellence — Site Institucional_files/OralFace  (124).jpg" alt="Dra. Kathleen Lira" class="img-real" loading="lazy"></div>
+            <div class="specialist-info">
+              <h3 class="specialist-name">Dra. Kathleen Lira</h3>
+              <span class="specialist-cro">CRO-BA a confirmar</span>
+              <div class="specialist-specialties">Prótese | Dentística | Implantodontia | DTM</div>
+              <p class="specialist-bio">
+                Especialista em Prótese e Dentística, com atuação em reabilitação e estética odontológica. Também possui vasta experiência nas áreas de Implantodontia, diagnóstico e acompanhamento de condições relacionadas à DTM e saúde bucal.
+              </p>
+            </div>
+          </article>
+          <!-- 3. Dra. Rebeca Ferreira -->
+          <article class="specialist-card reveal active">
+            <div class="specialist-photo-box" id="specialistImg3"><img src="./Oralface Excellence — Site Institucional_files/Rebeca.jpg" alt="Dra. Rebeca Ferreira" class="img-real" loading="lazy"></div>
+            <div class="specialist-info">
+              <h3 class="specialist-name">Dra. Rebeca Ferreira</h3>
+              <span class="specialist-cro">CRO-BA 27.983</span>
+              <div class="specialist-specialties">Diagnóstico | Clínica Geral</div>
+              <p class="specialist-bio">
+                Cirurgiã-dentista com atuação voltada ao diagnóstico e à clínica geral. Seu trabalho envolve uma avaliação criteriosa da saúde bucal, identificação das necessidades de cada paciente e planejamento individualizado para condução do tratamento.
+              </p>
+            </div>
+          </article>
+          <!-- 4. Dr. Janderson Carvalho Belisário -->
+          <article class="specialist-card reveal active">
+            <div class="specialist-photo-box" id="specialistImg4"><img src="./Oralface Excellence — Site Institucional_files/janderson.jpg" alt="Dr. Janderson Carvalho Belisário" class="img-real" loading="lazy"></div>
+            <div class="specialist-info">
+              <h3 class="specialist-name">Dr. Janderson Carvalho Belisário</h3>
+              <span class="specialist-cro">CRO-BA 23.566</span>
+              <div class="specialist-specialties">Reabilitação Oral | Estética | Prótese | Pós-Implante</div>
+              <p class="specialist-bio">
+                Cirurgião-dentista com atuação em Reabilitação Oral e Estética, com foco em tratamentos protéticos e acompanhamento de pacientes após procedimentos de Implantodontia. Seu trabalho busca integrar função, estética e naturalidade na reconstrução do sorriso.
+              </p>
+            </div>
+          </article>
+          <!-- 5. Dra. Alessandra Damasceno -->
+          <article class="specialist-card reveal active">
+            <div class="specialist-photo-box" id="specialistImg5"><img src="./Oralface Excellence — Site Institucional_files/alessandra.png" alt="Dra. Alessandra Damasceno" class="img-real" loading="lazy"></div>
+            <div class="specialist-info">
+              <h3 class="specialist-name">Dra. Alessandra Damasceno</h3>
+              <span class="specialist-cro">CRO-BA a confirmar</span>
+              <div class="specialist-specialties">Periodontia | Endodontia</div>
+              <p class="specialist-bio">
+                Cirurgiã-dentista com atuação especializada em Periodontia e Endodontia. Seu trabalho é direcionado à saúde dos tecidos que sustentam os dentes e ao tratamento das estruturas internas dentárias, contribuindo para a preservação da saúde e longevidade do sorriso.
+              </p>
+            </div>
+          </article>
+          <!-- 6. Dr. Warley Siman -->
+          <article class="specialist-card reveal active">
+            <div class="specialist-photo-box" id="specialistImg6"><img src="./Oralface Excellence — Site Institucional_files/warleyy.png" alt="Dr. Warley Siman" class="img-real" loading="lazy"></div>
+            <div class="specialist-info">
+              <h3 class="specialist-name">Dr. Warley Siman</h3>
+              <span class="specialist-cro">CRO-BA a confirmar</span>
+              <div class="specialist-specialties">Ortodontia</div>
+              <p class="specialist-bio">
+                Especialista em Ortodontia, com atuação voltada ao diagnóstico, planejamento e tratamento das alterações de posicionamento dentário e da relação entre dentes e estruturas maxilofaciais, buscando equilíbrio entre função, estética e harmonia do sorriso.
+              </p>
+            </div>
+          </article>
+          <!-- 7. Dr. Jean Victor -->
+          <article class="specialist-card reveal active">
+            <div class="specialist-photo-box" id="specialistImg7"><img src="./Oralface Excellence — Site Institucional_files/Jean.png" alt="Dr. Jean Victor" class="img-real" loading="lazy"></div>
+            <div class="specialist-info">
+              <h3 class="specialist-name">Dr. Jean Victor</h3>
+              <span class="specialist-cro">CRO-BA a confirmar</span>
+              <div class="specialist-specialties">Estética Dental | Facetas</div>
+              <p class="specialist-bio">
+                Cirurgião-dentista com atuação direcionada à Estética Dental, especialmente em tratamentos com facetas. Seu trabalho busca harmonizar forma, proporção, cor e características naturais dos dentes para proporcionar um sorriso esteticamente equilibrado.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <!-- ESTRUTURA (#estrutura) -->
+    <section class="section-padding" id="estrutura">
+      <div class="container-custom">
+        <div style="text-align: center; max-width: 680px; margin: 0 auto;" class="reveal active">
+          <div class="eyebrow" style="justify-content: center;">INFRAESTRUTURA</div>
+          <h2 class="heading-lg">Uma experiência pensada para você.</h2>
+          <p>
+            Ambientes sofisticados, biossegurança rigorosa e tecnologia de ponta para proporcionar o máximo de conforto em cada etapa da sua consulta.
+          </p>
+        </div>
+        <div class="estrutura-grid">
+          <!-- Bloco 1 -->
+          <div class="estrutura-item reveal active">
+            <div class="estrutura-media" id="estruturaImgRecepcao">
+              <div class="img-placeholder">
+                <span class="img-placeholder-tag">
+                  <svg width="12" height="12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                  Ambiente Exclusivo
+                </span>
+                <h4 class="img-placeholder-title">Recepção &amp; Lounge</h4>
+              </div>
+            </div>
+            <div class="estrutura-details">
+              <h3>Recepção &amp; Lounge Privativo</h3>
+              <p>Ambiente acolhedor e exclusivo, desenhado para tornar sua chegada tranquila, discreta e pontual.</p>
+            </div>
+          </div>
+          <!-- Bloco 2 -->
+          <div class="estrutura-item reveal active">
+            <div class="estrutura-media" id="estruturaImgConsultorios">
+              <div class="img-placeholder">
+                <span class="img-placeholder-tag">
+                  <svg width="12" height="12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                  Biossegurança Hospitalar
+                </span>
+                <h4 class="img-placeholder-title">Consultórios Clínicos</h4>
+              </div>
+            </div>
+            <div class="estrutura-details">
+              <h3>Consultórios Clínicos</h3>
+              <p>Espaços ergonômicos e esterilização de nível hospitalar, garantindo total segurança biológica e tranquilidade.</p>
+            </div>
+          </div>
+          <!-- Bloco 3 -->
+          <div class="estrutura-item reveal active">
+            <div class="estrutura-media" id="estruturaImgEquipamentos">
+              <div class="img-placeholder">
+                <span class="img-placeholder-tag">
+                  <svg width="12" height="12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                  Tecnologia Digital
+                </span>
+                <h4 class="img-placeholder-title">Equipamentos &amp; Imagem 3D</h4>
+              </div>
+            </div>
+            <div class="estrutura-details">
+              <h3>Equipamentos &amp; Imagem Digital</h3>
+              <p>Scanners intraorais e radiologia digital para diagnósticos instantâneos e simulações com máxima previsibilidade.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- CTA BANNER -->
+    <section class="section-padding" style="padding-top: 20px;">
+      <div class="container-custom">
+        <div class="cta-banner reveal active">
+          <h2>Seu próximo sorriso começa com uma conversa.</h2>
+          <p>
+            Dê o primeiro passo rumo a uma mastigação segura e à confiança de sorrir sem receios. Nossa equipe está pronta para lhe receber.
+          </p>
+          <a id="bannerAgendarBtn" href="https://wa.me/557532811895?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20na%20Oralface%20Excellence." class="btn-luxury btn-gold" target="_blank" rel="noopener noreferrer">
+            Agendar avaliação
+          </a>
+        </div>
+      </div>
+    </section>
+    <!-- CONTATO (#contato) -->
+    <section class="section-padding" id="contato" style="background-color: var(--surface);">
+      <div class="container-custom">
+        <div class="contato-grid">
+          <div class="reveal active">
+            <div class="eyebrow">FALE CONOSCO</div>
+            <h2 class="heading-lg">Estamos à sua disposição.</h2>
+            <p style="margin-bottom: 32px;">
+              Agende sua visita à Oralface Excellence em Paulo Afonso - BA e conheça uma nova dimensão em odontologia personalizada.
+            </p>
+            <div class="contato-info-box">
+              <!-- Endereço -->
+              <div class="info-card-item">
+                <div class="info-icon">
+                  <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                </div>
+                <div class="info-texts">
+                  <h4>Endereço</h4>
+                  <p>Av. Apolônio Sales, 920 - Centro, Paulo Afonso - BA, CEP 48601-195</p>
+                  <a href="https://www.google.com/maps/search/?api=1&amp;query=Av.+Apol%C3%B4nio+S%C3%A1les%2C+920+-+Centro%2C+Paulo+Afonso+-+BA" target="_blank" rel="noopener noreferrer" style="color: var(--champagne-dark); font-weight: 500; font-size: 0.85rem; display: inline-block; margin-top: 4px;">
+                    Ver localização no Google Maps →
+                  </a>
+                </div>
+              </div>
+              <!-- Telefones -->
+              <div class="info-card-item">
+                <div class="info-icon">
+                  <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+                </div>
+                <div class="info-texts">
+                  <h4>Telefones para Atendimento</h4>
+                  <p>Fixo: <a href="tel:7532811895">(75) 3281-1895</a></p>
+                  <p>WhatsApp: <a id="linkTelWhats" href="https://wa.me/557532811895?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20na%20Oralface%20Excellence." target="_blank" rel="noopener noreferrer">(75) 3281-1895</a></p>
+                </div>
+              </div>
+              <!-- Horários -->
+              <div class="info-card-item">
+                <div class="info-icon">
+                  <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                </div>
+                <div class="info-texts">
+                  <h4>Horário de Funcionamento</h4>
+                  <p>Segunda a sexta: 08h às 12h e 14h às 18h | Sábado: 08h às 12h | Domingo: fechado</p>
+                </div>
+              </div>
+              <!-- Redes Sociais -->
+              <div>
+                <h4 style="font-size: 0.95rem; color: var(--navy); margin-bottom: 10px;">Acompanhe a Oralface</h4>
+                <div class="social-links-row">
+                  <a href="https://www.instagram.com/oralfaceoficial/" target="_blank" rel="noopener noreferrer" class="social-btn">
+                    <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"></path></svg>
+                    <span>Instagram</span>
+                  </a>
+                  <a href="https://www.facebook.com/oralfaceoficial/" target="_blank" rel="noopener noreferrer" class="social-btn">
+                    <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"></path></svg>
+                    <span>Facebook</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Formulário -->
+          <div class="reveal active">
+            <div class="contato-form-card">
+              <h3 style="font-size: 1.6rem; color: var(--navy); margin-bottom: 8px;">Envie uma mensagem</h3>
+              <p style="font-size: 0.92rem; margin-bottom: 24px;">Preencha os campos abaixo para receber o contato personalizado da nossa equipe.</p>
+              <form id="contactForm">
+                <div class="form-group">
+                  <label for="formNome" class="form-label">Nome Completo</label>
+                  <input type="text" id="formNome" class="form-control" placeholder="Seu nome completo" required="">
+                </div>
+                <div class="form-group">
+                  <label for="formTelefone" class="form-label">Telefone / WhatsApp</label>
+                  <input type="tel" id="formTelefone" class="form-control" placeholder="(75) 99999-9999" required="">
+                </div>
+                <div class="form-group">
+                  <label for="formEmail" class="form-label">E-mail</label>
+                  <input type="email" id="formEmail" class="form-control" placeholder="seuemail@exemplo.com" required="">
+                </div>
+                <div class="form-group">
+                  <label for="formTratamento" class="form-label">Tratamento de Interesse</label>
+                  <select id="formTratamento" class="form-control" required="">
+                    <option value="" disabled="" selected="">Selecione um tratamento</option>
+                    <option value="Implantes Dentários">Implantes Dentários</option>
+                    <option value="Prótese Protocolo">Prótese Protocolo</option>
+                    <option value="Reabilitação Oral">Reabilitação Oral</option>
+                    <option value="Estética Dental">Estética Dental</option>
+                    <option value="Outro Procedimento">Outro Procedimento</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="formMensagem" class="form-label">Mensagem (opcional)</label>
+                  <textarea id="formMensagem" rows="4" class="form-control" placeholder="Como podemos ajudar você?"></textarea>
+                </div>
+                <button type="submit" class="btn-luxury btn-navy" style="width: 100%;">
+                  Enviar solicitação
+                </button>
+                <div class="form-feedback" id="formFeedback">
+                  Obrigado! Nossa equipe entrará em contato com você.
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <!-- FOOTER AZUL PROFUNDO -->
+  <footer class="site-footer">
+    <div class="container-custom">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo-brand">
+            <span class="logo-title">Oralface</span>
+            <span class="logo-sub">Excellence</span>
+          </div>
+          <p>
+            Odontologia de excelência, tecnologia e cuidado para transformar sua experiência com o sorriso em Paulo Afonso - BA.
+          </p>
+          <div style="margin-top: 20px; font-size: 0.82rem; color: rgba(255,255,255,0.7);">
+            <strong>CNPJ:</strong> 17.570.019/0001-76
+          </div>
+        </div>
+        <div class="footer-col">
+          <h5>Navegação</h5>
+          <ul>
+            <li><a href="#hero">Início</a></li>
+            <li><a href="#clinica">A Clínica</a></li>
+            <li><a href="#tratamentos">Tratamentos</a></li>
+            <li><a href="#destaque">Destaque</a></li>
+            <li><a href="#depoimentos">Depoimentos</a></li>
+            <li><a href="#especialistas">Especialistas</a></li>
+            <li><a href="#estrutura">Estrutura</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Especialidades</h5>
+          <ul>
+            <li><span>Implantes Dentários</span></li>
+            <li><span>Prótese Protocolo</span></li>
+            <li><span>Reabilitação Oral</span></li>
+            <li><span>Estética &amp; Facetas</span></li>
+            <li><span>Cirurgia Bucomaxilofacial</span></li>
+            <li><span>DTM e Oclusão</span></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Atendimento</h5>
+          <ul>
+            <li><span>Av. Apolônio Sales, 920 - Centro</span></li>
+            <li><span>Paulo Afonso - BA, CEP 48601-195</span></li>
+            <li><a href="tel:7532811895">(75) 3281-1895</a></li>
+            <li><a id="footerWhatsLink" href="https://wa.me/557532811895?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20na%20Oralface%20Excellence." target="_blank" rel="noopener noreferrer">(75) 3281-1895</a></li>
+            <li><span style="color: var(--champagne);">Segunda a sexta: 08h às 12h e 14h às 18h | Sábado: 08h às 12h | Domingo: fechado</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>
+          © 2026 Oralface Excellence. Todos os direitos reservados.
+        </div>
+        <div style="display: flex; gap: 20px;">
+          <a href="#" onclick="alert('Política de Privacidade da Oralface Excellence: Seus dados são protegidos em conformidade com as normas éticas e de privacidade.'); return false;">Política de Privacidade</a>
+          <a href="#" onclick="alert('Conformidade com a LGPD: Os dados fornecidos são tratados com sigilo profissional estrito e utilizados exclusivamente para contato clínico.'); return false;">LGPD</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <!-- BOTÃO FLUTUANTE DE WHATSAPP -->
+  <a id="floatWhatsBtn" href="https://wa.me/557532811895?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20na%20Oralface%20Excellence." class="whatsapp-floating" target="_blank" rel="noopener noreferrer" aria-label="Falar conosco pelo WhatsApp">
+    <svg viewBox="0 0 24 24">
+      <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0012.04 2zm0 18.06c-1.49 0-2.94-.4-4.21-1.15l-.3-.18-3.12.82.83-3.04-.2-.32a8.03 8.03 0 01-1.23-4.28c0-4.48 3.65-8.13 8.23-8.13 2.2 0 4.26.86 5.82 2.42 1.56 1.56 2.41 3.63 2.41 5.84 0 4.48-3.65 8.12-8.23 8.12zm4.51-6.11c-.25-.12-1.47-.72-1.7-.8-.23-.08-.39-.12-.56.12-.17.25-.64.8-.79.97-.14.17-.29.19-.54.07-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.39-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43s-.56-1.34-.76-1.84c-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.24.9 2.44 1.03 2.61.12.17 1.77 2.7 4.29 3.79.6.26 1.07.41 1.44.53.6.19 1.15.16 1.59.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.15-1.18-.06-.11-.22-.18-.47-.3z"></path>
+    </svg>
+    <span>Agende sua avaliação</span>
+  </a>
+  <!-- SCRIPT LOGIC -->
+  <script>
+    /* =========================================================================
+       CONFIGURAÇÃO GERAL
+       ========================================================================= */
+    const CONFIG = {
+      whatsapp: "557532811895",
+      videoClinica: "jzbPr5_mqr8", // Vídeo do YouTube da seção "A Clínica". Deixe vazio ("") para usar a imagem.
+      videosDepoimentos: [
+        {
+          id: "94GHqXXP4cA",
+          titulo: "HISTÓRIAS REAIS, SORRISOS QUE INSPIRAM! -DEPOIMENTO SR.AMIM💙"
+        },
+        {
+          id: "hlbesAeN43M",
+          titulo: "Prótese Protocolo do Sr. Francisco"
+        },
+        {
+          id: "nyszKez2NPI",
+          titulo: "Depoimento - Prótese Protocolo da Dona Sônia!"
+        }
+      ],
+      imagens: {
+        hero: "https://vhewfykxdfvdmvlklyfr.supabase.co/storage/v1/object/public/clinica/face_1.png",
+        fachada: "https://vhewfykxdfvdmvlklyfr.supabase.co/storage/v1/object/public/clinica/frente%2011.png",
+        clinica: "",
+        destaque: "https://vhewfykxdfvdmvlklyfr.supabase.co/storage/v1/object/public/clinica/alta1.png",
+        recepcao: "https://vhewfykxdfvdmvlklyfr.supabase.co/storage/v1/object/public/clinica/recepcao.png",
+        consultorios: "https://vhewfykxdfvdmvlklyfr.supabase.co/storage/v1/object/public/clinica/consult.png",
+        equipamentos: "https://vhewfykxdfvdmvlklyfr.supabase.co/storage/v1/object/public/clinica/scanes.png",
+        tratamentos: {
+          implantes: "https://vhewfykxdfvdmvlklyfr.supabase.co/storage/v1/object/public/clinica/implantes.png",
+          protocolo: "https://vhewfykxdfvdmvlklyfr.supabase.co/storage/v1/object/public/clinica/protocolo.png",
+          reabilitacao: "https://vhewfykxdfvdmvlklyfr.supabase.co/storage/v1/object/public/clinica/reabilitacao.png",
+          estetica: "https://vhewfykxdfvdmvlklyfr.supabase.co/storage/v1/object/public/clinica/stetica.png"
+        },
+        especialistas: {
+          bartolomeu: "https://vhewfykxdfvdmvlklyfr.supabase.co/storage/v1/object/public/clinica/OralFace%20%20(6)%20(1).jpg",
+          kathleen: "https://vhewfykxdfvdmvlklyfr.supabase.co/storage/v1/object/public/clinica/OralFace%20%20(124).jpg",
+          rebeca: "https://vhewfykxdfvdmvlklyfr.supabase.co/storage/v1/object/public/clinica/Rebeca.jpg",
+          janderson: "https://vhewfykxdfvdmvlklyfr.supabase.co/storage/v1/object/public/clinica/janderson.jpg",
+          alessandra: "https://vhewfykxdfvdmvlklyfr.supabase.co/storage/v1/object/public/clinica/alessandra.png",
+          warley: "https://vhewfykxdfvdmvlklyfr.supabase.co/storage/v1/object/public/clinica/warleyy.png",
+          jean: "https://vhewfykxdfvdmvlklyfr.supabase.co/storage/v1/object/public/clinica/Jean.png"
+        }
+      }
+    };
+    /* Utilitário para gerar Link de WhatsApp */
+    function getWhatsLink(message) {
+      const encodedMsg = encodeURIComponent(message || "Olá, gostaria de agendar uma avaliação na Oralface Excellence.");
+      return `https://wa.me/${CONFIG.whatsapp}?text=${encodedMsg}`;
+    }
+    /* Helper para Renderizar Placeholder Elegante ou Imagem Real */
+    function renderImageBlock(containerId, imageUrl, titleText, labelText) {
+      const el = document.getElementById(containerId);
+      if (!el) return;
+      if (imageUrl && imageUrl.trim() !== "") {
+        el.innerHTML = `<img src="${imageUrl}" alt="${titleText}" class="img-real" loading="lazy">`;
+      } else {
+        el.innerHTML = `
+          <div class="img-placeholder">
+            <span class="img-placeholder-tag">
+              <svg width="12" height="12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+              ${labelText || "Imagem via Supabase Storage"}
+            </span>
+            <h4 class="img-placeholder-title">${titleText}</h4>
+          </div>
+        `;
+      }
+    }
+    /* Renderiza o vídeo do YouTube ou a imagem na seção "A Clínica" */
+    function renderClinicaMedia() {
+      const el = document.getElementById("clinicaImageContainer");
+      if (!el) return;
+      const videoId = (CONFIG.videoClinica || "").trim();
+      if (videoId) {
+        el.classList.add("is-video");
+        el.innerHTML = `<iframe src="https://www.youtube.com/embed/${videoId}" title="A Clínica Oralface Excellence" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>`;
+      } else {
+        el.classList.remove("is-video");
+        renderImageBlock("clinicaImageContainer", CONFIG.imagens.clinica, "Estrutura Integrada", "Desde 2013 em Paulo Afonso");
+      }
+    }
+    document.addEventListener("DOMContentLoaded", () => {
+      // 1. Configurar Links de WhatsApp
+      const defaultMsg = "Olá, gostaria de agendar uma avaliação na Oralface Excellence.";
+      const defaultLink = getWhatsLink(defaultMsg);
+      const headerBtn = document.getElementById("headerAgendarBtn");
+      if (headerBtn) headerBtn.href = defaultLink;
+      const headerMobileWhatsBtn = document.getElementById("headerMobileWhatsBtn");
+      if (headerMobileWhatsBtn) headerMobileWhatsBtn.href = defaultLink;
+      const mobileAgendarBtn = document.getElementById("mobileAgendarBtn");
+      if (mobileAgendarBtn) mobileAgendarBtn.href = defaultLink;
+      const heroAgendarBtn = document.getElementById("heroAgendarBtn");
+      if (heroAgendarBtn) heroAgendarBtn.href = defaultLink;
+      const bannerAgendarBtn = document.getElementById("bannerAgendarBtn");
+      if (bannerAgendarBtn) bannerAgendarBtn.href = defaultLink;
+      const destaqueCtaBtn = document.getElementById("destaqueCtaBtn");
+      if (destaqueCtaBtn) destaqueCtaBtn.href = getWhatsLink("Olá, gostaria de saber mais sobre Implantes e Reabilitação de Alta Complexidade na Oralface Excellence.");
+      const floatWhatsBtn = document.getElementById("floatWhatsBtn");
+      if (floatWhatsBtn) floatWhatsBtn.href = defaultLink;
+      const linkTelWhats = document.getElementById("linkTelWhats");
+      if (linkTelWhats) linkTelWhats.href = defaultLink;
+      const footerWhatsLink = document.getElementById("footerWhatsLink");
+      if (footerWhatsLink) footerWhatsLink.href = defaultLink;
+      // Links dos Cards de Tratamentos
+      document.querySelectorAll(".treatment-card-link").forEach(link => {
+        const nome = link.getAttribute("data-tratamento") || "Tratamento";
+        link.href = getWhatsLink(`Olá, gostaria de saber mais sobre o tratamento de ${nome} na Oralface Excellence.`);
+      });
+      // 2. Renderizar Imagens do CONFIG
+      renderClinicaMedia();
+      renderImageBlock("destaqueImageContainer", CONFIG.imagens.destaque, "Alta Complexidade", "Cirurgia Guiada & Reabilitação");
+      // Tratamentos
+      renderImageBlock("tratamentoImgImplantes", CONFIG.imagens.tratamentos.implantes, "Implantes Dentários", "Titânio & Biocompatibilidade");
+      renderImageBlock("tratamentoImgProtocolo", CONFIG.imagens.tratamentos.protocolo, "Prótese Protocolo", "Solução Fixa Definitiva");
+      renderImageBlock("tratamentoImgReabilitacao", CONFIG.imagens.tratamentos.reabilitacao, "Reabilitação Oral", "Planejamento Oclusal");
+      renderImageBlock("tratamentoImgEstetica", CONFIG.imagens.tratamentos.estetica, "Estética Dental", "Lentes & Harmonia");
+      // Estrutura
+      renderImageBlock("estruturaImgRecepcao", CONFIG.imagens.recepcao, "Recepção & Lounge", "Ambiente Exclusivo");
+      renderImageBlock("estruturaImgConsultorios", CONFIG.imagens.consultorios, "Consultórios Clínicos", "Biossegurança Hospitalar");
+      renderImageBlock("estruturaImgEquipamentos", CONFIG.imagens.equipamentos, "Equipamentos & Imagem 3D", "Tecnologia Digital");
+      // Especialistas com fotos reais do Supabase Storage
+      renderImageBlock("specialistImg1", CONFIG.imagens.especialistas.bartolomeu, "Dr. Bartolomeu Albuquerque", "Bucomaxilofacial & Implantes");
+      renderImageBlock("specialistImg2", CONFIG.imagens.especialistas.kathleen, "Dra. Kathleen Lira", "Prótese & DTM");
+      renderImageBlock("specialistImg3", CONFIG.imagens.especialistas.rebeca, "Dra. Rebeca Ferreira", "Diagnóstico Clínico");
+      renderImageBlock("specialistImg4", CONFIG.imagens.especialistas.janderson, "Dr. Janderson Carvalho Belisário", "Reabilitação & Estética");
+      renderImageBlock("specialistImg5", CONFIG.imagens.especialistas.alessandra, "Dra. Alessandra Damasceno", "Periodontia & Endodontia");
+      renderImageBlock("specialistImg6", CONFIG.imagens.especialistas.warley, "Dr. Warley Siman", "Ortodontia");
+      renderImageBlock("specialistImg7", CONFIG.imagens.especialistas.jean, "Dr. Jean Victor", "Estética Dental & Facetas");
+      // 3. Renderizar Depoimentos (vídeos 16:9 responsivos do YouTube)
+      const depoimentosContainer = document.getElementById("depoimentosContainer");
+      if (depoimentosContainer && CONFIG.videosDepoimentos && CONFIG.videosDepoimentos.length > 0) {
+        depoimentosContainer.innerHTML = CONFIG.videosDepoimentos.map((video) => `
+          <div class="video-card reveal">
+            <div class="video-wrapper">
+              <iframe src="https://www.youtube.com/embed/${video.id}" title="${video.titulo}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+            </div>
+            <div class="video-card-body">
+              <h4>${video.titulo}</h4>
+            </div>
+          </div>
+        `).join('');
+      }
+      // 4. Header Scroll Effect (blur & background)
+      const headerEl = document.getElementById("siteHeader");
+      window.addEventListener("scroll", () => {
+        if (window.scrollY > 40) {
+          headerEl.classList.add("scrolled");
+        } else {
+          headerEl.classList.remove("scrolled");
+        }
+      }, { passive: true });
+      // 5. Mobile Navigation
+      const mobileToggle = document.getElementById("mobileToggle");
+      const mobileDrawer = document.getElementById("mobileDrawer");
+      const drawerOverlay = document.getElementById("drawerOverlay");
+      const mobileLinks = document.querySelectorAll(".mobile-link");
+      function toggleMobileMenu(open) {
+        const isOpen = open !== undefined ? open : !mobileDrawer.classList.contains("is-open");
+        mobileDrawer.classList.toggle("is-open", isOpen);
+        drawerOverlay.classList.toggle("is-open", isOpen);
+        mobileToggle.classList.toggle("is-open", isOpen);
+        mobileToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+        document.body.style.overflow = isOpen ? "hidden" : "";
+      }
+      if (mobileToggle) {
+        mobileToggle.addEventListener("click", () => toggleMobileMenu());
+      }
+      if (drawerOverlay) {
+        drawerOverlay.addEventListener("click", () => toggleMobileMenu(false));
+      }
+      mobileLinks.forEach(link => {
+        link.addEventListener("click", () => toggleMobileMenu(false));
+      });
+      // 6. Formulário de Contato
+      const contactForm = document.getElementById("contactForm");
+      const formFeedback = document.getElementById("formFeedback");
+      if (contactForm) {
+        contactForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const nome = document.getElementById("formNome").value;
+          const telefone = document.getElementById("formTelefone").value;
+          const tratamento = document.getElementById("formTratamento").value;
+          const mensagem = document.getElementById("formMensagem").value;
+          // Exibe feedback
+          formFeedback.style.display = "block";
+          contactForm.reset();
+          // Abre opcionalmente WhatsApp com mensagem formatada após 1.5s
+          setTimeout(() => {
+            const zapText = `*Novo Contato via Site*\nNome: ${nome}\nTelefone: ${telefone}\nInteresse: ${tratamento}\nMensagem: ${mensagem || "Gostaria de agendar uma avaliação."}`;
+            const url = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(zapText)}`;
+            window.open(url, "_blank");
+          }, 1400);
+        });
+      }
+      // 7. Reveal ao Scroll com IntersectionObserver
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("active");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.12,
+        rootMargin: "0px 0px -40px 0px"
+      });
+      document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+    });
+  </script>
+  <script>
+/* Skip artifact shell — fixed helpers served beside every artifact. */
+(function () {
+  "use strict";
+  var fmt = {
+    num: function (v, opts) { return new Intl.NumberFormat("pt-BR", opts || {}).format(v); },
+    brl: function (v) { return new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(v); },
+    pct: function (v) { return new Intl.NumberFormat("pt-BR", { style: "percent", maximumFractionDigits: 1 }).format(v); }
+  };
+  function axisFmt(v) {
+    return fmt.num(v, { notation: "compact", maximumFractionDigits: 1 });
+  }
+  function coerceFormat(spec) {
+    if (typeof spec === "function") return spec;
+    if (typeof spec === "string" && fmt[spec]) return fmt[spec];
+    return function (v) { return fmt.num(v); };
+  }
+  function accent() {
+    return getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#2563eb";
+  }
+  function mutedColor() {
+    return getComputedStyle(document.documentElement).getPropertyValue("--text-muted").trim() || "#5b6472";
+  }
+  function svgEl(tag, attrs) {
+    var el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    for (var k in attrs) el.setAttribute(k, attrs[k]);
+    return el;
+  }
+  function frame(el, w, h) {
+    var svg = svgEl("svg", { viewBox: "0 0 " + w + " " + h, role: "img" });
+    el.innerHTML = "";
+    el.appendChild(svg);
+    return svg;
+  }
+  function maxOf(values) {
+    var m = values.length ? Math.max.apply(null, values) : 0;
+    return m > 0 ? m : 1;
+  }
+  function bar(el, cfg) {
+    var W = 640, H = 280, padL = 46, padB = 30, padT = 12;
+    var svg = frame(el, W, H);
+    var max = maxOf(cfg.values);
+    var n = cfg.values.length;
+    var plotW = W - padL - 12, plotH = H - padT - padB;
+    var step = plotW / n, bw = Math.min(step * 0.62, 64);
+    var color = cfg.color || accent();
+    var f = coerceFormat(cfg.format);
+    for (var g = 0; g <= 4; g++) {
+      var gy = padT + plotH - (plotH * g) / 4;
+      svg.appendChild(svgEl("line", { x1: padL, y1: gy, x2: W - 12, y2: gy, stroke: "currentColor", "stroke-opacity": 0.08 }));
+      var lbl = svgEl("text", { x: padL - 8, y: gy + 4, "text-anchor": "end", "font-size": 10, fill: mutedColor() });
+      lbl.textContent = axisFmt((max * g) / 4);
+      svg.appendChild(lbl);
+    }
+    cfg.values.forEach(function (v, i) {
+      var bh = Math.max(0, (v / max) * plotH);
+      var x = padL + i * step + (step - bw) / 2;
+      var y = padT + plotH - bh;
+      var r = svgEl("rect", { x: x, y: y, width: bw, height: bh, rx: 4, fill: color });
+      var t = svgEl("title", {});
+      t.textContent = cfg.labels[i] + ": " + f(v);
+      r.appendChild(t);
+      svg.appendChild(r);
+      var tx = svgEl("text", { x: x + bw / 2, y: H - 10, "text-anchor": "middle", "font-size": 11, fill: mutedColor() });
+      tx.textContent = cfg.labels[i];
+      svg.appendChild(tx);
+    });
+  }
+  function line(el, cfg) {
+    var W = 640, H = 280, padL = 46, padB = 30, padT = 12;
+    var svg = frame(el, W, H);
+    var max = maxOf(cfg.values);
+    var n = cfg.values.length;
+    var plotW = W - padL - 16, plotH = H - padT - padB;
+    var color = cfg.color || accent();
+    var f = coerceFormat(cfg.format);
+    for (var g = 0; g <= 4; g++) {
+      var gy = padT + plotH - (plotH * g) / 4;
+      svg.appendChild(svgEl("line", { x1: padL, y1: gy, x2: W - 16, y2: gy, stroke: "currentColor", "stroke-opacity": 0.08 }));
+      var lbl = svgEl("text", { x: padL - 8, y: gy + 4, "text-anchor": "end", "font-size": 10, fill: mutedColor() });
+      lbl.textContent = axisFmt((max * g) / 4);
+      svg.appendChild(lbl);
+    }
+    var pts = cfg.values.map(function (v, i) {
+      var x = padL + (n === 1 ? plotW / 2 : (plotW * i) / (n - 1));
+      var y = padT + plotH - (v / max) * plotH;
+      return [x, y];
+    });
+    var d = pts.map(function (p, i) { return (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1); }).join(" ");
+    svg.appendChild(svgEl("path", { d: d, fill: "none", stroke: color, "stroke-width": 2, "stroke-linejoin": "round" }));
+    pts.forEach(function (p, i) {
+      var c = svgEl("circle", { cx: p[0], cy: p[1], r: 3.5, fill: color });
+      var t = svgEl("title", {});
+      t.textContent = cfg.labels[i] + ": " + f(cfg.values[i]);
+      c.appendChild(t);
+      svg.appendChild(c);
+      var tx = svgEl("text", { x: p[0], y: H - 10, "text-anchor": "middle", "font-size": 11, fill: mutedColor() });
+      tx.textContent = cfg.labels[i];
+      svg.appendChild(tx);
+    });
+  }
+  function donut(el, cfg) {
+    var W = 320, H = 280, cx = W / 2, cy = H / 2, R = 92, r = 58;
+    var svg = frame(el, W, H);
+    var total = cfg.values.reduce(function (a, b) { return a + b; }, 0) || 1;
+    var palette = cfg.colors || [accent(), "#1baf7a", "#eda100", "#e34948", "#4a3aa7", "#e87ba4"];
+    var a0 = -Math.PI / 2;
+    cfg.values.forEach(function (v, i) {
+      var a1 = a0 + (v / total) * Math.PI * 2;
+      var large = a1 - a0 > Math.PI ? 1 : 0;
+      var p = ["M", cx + R * Math.cos(a0), cy + R * Math.sin(a0),
+        "A", R, R, 0, large, 1, cx + R * Math.cos(a1), cy + R * Math.sin(a1),
+        "L", cx + r * Math.cos(a1), cy + r * Math.sin(a1),
+        "A", r, r, 0, large, 0, cx + r * Math.cos(a0), cy + r * Math.sin(a0), "Z"].join(" ");
+      var path = svgEl("path", { d: p, fill: palette[i % palette.length] });
+      var t = svgEl("title", {});
+      t.textContent = cfg.labels[i] + ": " + fmt.num(v) + " (" + fmt.pct(v / total) + ")";
+      path.appendChild(t);
+      svg.appendChild(path);
+      a0 = a1;
+    });
+    var center = svgEl("text", { x: cx, y: cy + 5, "text-anchor": "middle", "font-size": 20, "font-weight": 650, fill: "currentColor" });
+    center.textContent = fmt.num(total);
+    svg.appendChild(center);
+  }
+  window.skipShell = { fmt: fmt };
+  window.skipChart = { bar: bar, line: line, donut: donut };
+})();
+  </script>
+</body>
+</html>
